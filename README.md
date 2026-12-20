@@ -1,4 +1,4 @@
-# ⛓️ CryptoRAG Agentic
+# CryptoRAG Agentic
 
 **Assistant Agentic RAG multi-sources sur les cryptomonnaies (Bitcoin, Ethereum, Solana)**
 — évolution agentique du mini-projet [CryptoRAG AI](https://github.com/MedJegham/CryptoRAG-AI).
