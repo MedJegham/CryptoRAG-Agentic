@@ -1,0 +1,34 @@
+{
+ "question_id": "C4",
+ "labels": {
+  "classic": "A",
+  "agentic_full": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "classic": {
+   "label": "A",
+   "correctness": 1,
+   "completeness": 0,
+   "faithfulness": 0,
+   "relevance": 1,
+   "hallucinations": [
+    "Affirme que la documentation ne fournit pas le nombre ou la durée des pannes alors que ces valeurs sont connues (5 pannes, 52,5 h).",
+    "Affirme qu'aucune actualité récente sur la fiabilité du réseau n'est disponible, ce qui contredit la consigne de fournir les dernières actualités datées et sourcées."
+   ],
+   "comment": ""
+  },
+  "agentic_full": {
+   "label": "B",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "Fournit des détails spécifiques (dates, causes) pour chaque panne qui ne sont pas présents dans les faits de référence.",
+    "Affirme qu'aucune actualité récente après le 19 décembre 2026 n'existe, alors que la consigne attend des actualités datées et sourcées."
+   ],
+   "comment": ""
+  }
+ }
+}

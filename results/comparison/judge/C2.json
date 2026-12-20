@@ -1,0 +1,33 @@
+{
+ "question_id": "C2",
+ "labels": {
+  "agentic_full": "A",
+  "classic": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "Open price 1 638,40 USD",
+    "High price 1 655,20 USD",
+    "Low price 1 458,00 USD",
+    "Volume 2 095 370 000 USD"
+   ],
+   "comment": ""
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 2,
+   "relevance": 0,
+   "hallucinations": [],
+   "comment": ""
+  }
+ }
+}

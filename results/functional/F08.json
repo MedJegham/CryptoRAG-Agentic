@@ -1,0 +1,279 @@
+{
+ "id": "F08",
+ "title": "Erreur d'outil : moteur de recherche Web indisponible (injection de panne)",
+ "turns": [
+  "Quelles sont les dernières actualités sur le prix du Bitcoin et quel a été son prix de clôture moyen en 2025 ?"
+ ],
+ "faults": [
+  "web"
+ ],
+ "expect": "SQL part answered; web failure reported, no invented news",
+ "results": [
+  {
+   "question": "Quelles sont les dernières actualités sur le prix du Bitcoin et quel a été son prix de clôture moyen en 2025 ?",
+   "standalone_question": "Quelles sont les dernières actualités (décembre 2026) concernant le prix du Bitcoin, et quel a été son prix de clôture moyen quotidien sur l'année 2025 ?",
+   "answer": "- **Prix moyen de clôture du Bitcoin en 2025** : 101 636 USD (moyenne quotidienne, arrondie à 2 décimales) ; données basées sur 365 enregistrements du 1 janvier 2025 au 31 décembre 2025[S1].  \n\n- **Actualités de décembre 2026** : aucune source disponible n’a pu être trouvée pour les articles français publiés en novembre‑décembre 2026 concernant le prix du Bitcoin ou les facteurs de marché associés【Agent Web‑not_found】.  \n\n*Les informations sur les actualités récentes ne sont donc pas vérifiables avec les sources consultées.*",
+   "status": "answered",
+   "agents_used": [
+    "sql_agent",
+    "web_agent"
+   ],
+   "plan": {
+    "standalone_question": "Quelles sont les dernières actualités (décembre 2026) concernant le prix du Bitcoin, et quel a été son prix de clôture moyen quotidien sur l'année 2025 ?",
+    "in_scope": true,
+    "reasoning": "La question a deux parties indépendantes : des actualités récentes sur le prix du BTC (web_agent, infos post-2026-12-19) et une statistique de prix moyenne 2025 (sql_agent sur daily_prices). Les deux tâches peuvent tourner en parallèle.",
+    "tasks": [
+     {
+      "agent": "web_agent",
+      "instruction": "Recherche les dernières actualités (novembre-décembre 2026) concernant le prix du Bitcoin : niveau de prix actuel, mouvements notables, facteurs macro ou de marché cités par les médias. Donne 3 à 5 actualités datées avec la source, en français.",
+      "step": 1
+     },
+     {
+      "agent": "sql_agent",
+      "instruction": "Dans la table daily_prices, calcule le prix de clôture moyen (AVG de close) du Bitcoin (BTC) pour toutes les dates comprises entre 2025-01-01 et 2025-12-31 inclus. Renvoie la valeur moyenne arrondie à 2 décimales, ainsi que le nombre de lignes utilisées et la date min/max de la période effectivement couverte.",
+      "step": 1
+     }
+    ],
+    "direct_answer": null
+   },
+   "critique": {
+    "verdict": "accept",
+    "grounded": true,
+    "complete": true,
+    "issues": [
+     "La citation 【Agent Web‑not_found】 n'est pas une source dans l'évidence, mais le fait d'absence de source est cohérent avec l'évidence fournie (seul S1 est présent)."
+    ],
+    "missing_info": null,
+    "checker": "qwen/qwen3.8-27b"
+   },
+   "revisions": 0,
+   "replans": 0,
+   "trace": [
+    {
+     "node": "input_guard",
+     "type": "guardrail",
+     "t": 1797801802.299,
+     "allowed": true,
+     "reason": null,
+     "checks": [
+      "length ok",
+      "no secret",
+      "no injection rule",
+      "no write request",
+      "prompt guard 0.000"
+     ],
+     "prompt_guard_score": 0.0004039797931909561
+    },
+    {
+     "node": "orchestrator",
+     "type": "decision",
+     "t": 1797801804.466,
+     "replan": false,
+     "standalone_question": "Quelles sont les dernières actualités (décembre 2026) concernant le prix du Bitcoin, et quel a été son prix de clôture moyen quotidien sur l'année 2025 ?",
+     "in_scope": true,
+     "reasoning": "La question a deux parties indépendantes : des actualités récentes sur le prix du BTC (web_agent, infos post-2026-12-19) et une statistique de prix moyenne 2025 (sql_agent sur daily_prices). Les deux tâches peuvent tourner en parallèle.",
+     "tasks": [
+      {
+       "agent": "web_agent",
+       "instruction": "Recherche les dernières actualités (novembre-décembre 2026) concernant le prix du Bitcoin : niveau de prix actuel, mouvements notables, facteurs macro ou de marché cités par les médias. Donne 3 à 5 actualités datées avec la source, en français.",
+       "step": 1
+      },
+      {
+       "agent": "sql_agent",
+       "instruction": "Dans la table daily_prices, calcule le prix de clôture moyen (AVG de close) du Bitcoin (BTC) pour toutes les dates comprises entre 2025-01-01 et 2025-12-31 inclus. Renvoie la valeur moyenne arrondie à 2 décimales, ainsi que le nombre de lignes utilisées et la date min/max de la période effectivement couverte.",
+       "step": 1
+      }
+     ],
+     "direct_answer": null,
+     "duration_s": 2.16
+    },
+    {
+     "node": "agent_worker",
+     "type": "delegation",
+     "t": 1797801816.704,
+     "agent": "web_agent",
+     "step": 1,
+     "instruction": "Recherche les dernières actualités (novembre-décembre 2026) concernant le prix du Bitcoin : niveau de prix actuel, mouvements notables, facteurs macro ou de marché cités par les médias. Donne 3 à 5 actualités datées avec la source, en français."
+    },
+    {
+     "node": "web_agent",
+     "type": "action",
+     "t": 1797801816.704,
+     "agent": "web_agent",
+     "tool": "web_search",
+     "input": {
+      "query": "prix du Bitcoin novembre 2026 site:fr",
+      "recent": true
+     }
+    },
+    {
+     "node": "web_agent",
+     "type": "observation",
+     "t": 1797801816.704,
+     "agent": "web_agent",
+     "tool": "web_search",
+     "output": "WEB SEARCH ERROR (ConnectError: search service unreachable). Retry once with a simpler query, otherwise report that the web search failed.",
+     "items": 0
+    },
+    {
+     "node": "web_agent",
+     "type": "action",
+     "t": 1797801816.704,
+     "agent": "web_agent",
+     "tool": "web_search",
+     "input": {
+      "query": "Bitcoin prix novembre 2026",
+      "recent": true
+     }
+    },
+    {
+     "node": "web_agent",
+     "type": "observation",
+     "t": 1797801816.704,
+     "agent": "web_agent",
+     "tool": "web_search",
+     "output": "WEB SEARCH ERROR (ConnectError: search service unreachable). Retry once with a simpler query, otherwise report that the web search failed.",
+     "items": 0
+    },
+    {
+     "node": "web_agent",
+     "type": "result",
+     "t": 1797801816.704,
+     "status": "not_found",
+     "findings": "**NOT FOUND** – The web‑search tool could not retrieve any recent French articles (November‑December 2026) about Bitcoin’s price, notable movements, or cited macro‑market factors. Consequently, I cannot provide the requested 3‑5 dated news items with sources.",
+     "evidence": 0,
+     "duration_s": 12.24
+    },
+    {
+     "node": "agent_worker",
+     "type": "delegation",
+     "t": 1797801822.388,
+     "agent": "sql_agent",
+     "step": 1,
+     "instruction": "Dans la table daily_prices, calcule le prix de clôture moyen (AVG de close) du Bitcoin (BTC) pour toutes les dates comprises entre 2025-01-01 et 2025-12-31 inclus. Renvoie la valeur moyenne arrondie à 2 décimales, ainsi que le nombre de lignes utilisées et la date min/max de la période effectivement couverte."
+    },
+    {
+     "node": "sql_agent",
+     "type": "action",
+     "t": 1797801822.388,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "input": {
+      "query": "SELECT ROUND(AVG(close_usd),2) AS avg_close, COUNT(*) AS cnt, MIN(date) AS min_date, MAX(date) AS max_date FROM daily_prices dp JOIN cryptocurrencies c ON dp.crypto_id = c.id WHERE c.symbol='BTC' AND date BETWEEN '2025-01-01' AND '2025-12-31';"
+     }
+    },
+    {
+     "node": "sql_agent",
+     "type": "observation",
+     "t": 1797801822.388,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "output": "1 row(s)\navg_close | cnt | min_date | max_date\n101636 | 365 | 2025-01-01 | 2025-12-31",
+     "items": 1
+    },
+    {
+     "node": "sql_agent",
+     "type": "result",
+     "t": 1797801822.388,
+     "status": "ok",
+     "findings": "**Average closing price of Bitcoin (BTC) in 2025**  \n- Average close (rounded to 2 decimals): **101636.00 USD**【SQL query result】  \n- Number of daily records used: **365**【SQL query result】  \n- Period actually covered: **2025‑01‑01** to **2025‑12‑31**【SQL query result】",
+     "evidence": 1,
+     "duration_s": 17.92
+    },
+    {
+     "node": "collect",
+     "type": "evidence",
+     "t": 1797801822.389,
+     "step": 1,
+     "items": 1,
+     "by_type": {
+      "doc": 0,
+      "sql": 1,
+      "web": 0,
+      "analysis": 0
+     }
+    },
+    {
+     "node": "synthesizer",
+     "type": "draft",
+     "t": 1797802688.06,
+     "revision": 0,
+     "chars": 530,
+     "draft": "- **Prix moyen de clôture du Bitcoin en 2025** : 101 636 USD (moyenne quotidienne, arrondie à 2 décimales) ; données basées sur 365 enregistrements du 1 janvier 2025 au 31 décembre 2025[S1].  \n\n- **Actualités de décembre 2026** : aucune source disponible n’a pu être trouvée pour les articles français publiés en novembre‑décembre 2026 concernant le prix du Bitcoin ou les facteurs de marché associés【Agent Web‑not_found】.  \n\n*Les informations sur les actualités récentes ne sont donc pas vérifiables avec les sources consultées.*",
+     "duration_s": 865.67
+    },
+    {
+     "node": "reflection",
+     "type": "critique",
+     "t": 1797802688.515,
+     "verdict": "accept",
+     "grounded": true,
+     "complete": true,
+     "issues": [
+      "La citation 【Agent Web‑not_found】 n'est pas une source dans l'évidence, mais le fait d'absence de source est cohérent avec l'évidence fournie (seul S1 est présent)."
+     ],
+     "missing_info": null,
+     "checker": "qwen/qwen3.8-27b",
+     "duration_s": 0.45
+    },
+    {
+     "node": "output_guard",
+     "type": "guardrail",
+     "t": 1797802688.516,
+     "checks": [
+      "output ok"
+     ],
+     "cited": [
+      "S1"
+     ]
+    }
+   ],
+   "latency_s": 886.85,
+   "usage": {
+    "llm_calls": 9,
+    "input_tokens": 6474,
+    "output_tokens": 990,
+    "errors": 0,
+    "rate_limit_wait_s": 884.0,
+    "per_model": {
+     "meta-llama/llama-prompt-guard-2-86m": {
+      "calls": 1,
+      "input_tokens": 28,
+      "output_tokens": 0
+     },
+     "openai/gpt-oss-120b": {
+      "calls": 6,
+      "input_tokens": 4099,
+      "output_tokens": 534
+     },
+     "qwen/qwen3.8-27b": {
+      "calls": 2,
+      "input_tokens": 2347,
+      "output_tokens": 456
+     }
+    }
+   },
+   "sources": [
+    {
+     "type": "sql",
+     "key": "SELECT ROUND(AVG(close_usd),2) AS avg_close, COUNT(*) AS cnt, MIN(date) AS min_date, MAX(date) AS max_date FROM daily_prices dp JOIN cryptocurrencies c ON dp.crypto_id = c.id WHERE c.symbol='BTC' AND date BETWEEN '2025-01-01' AND '2025-12-31'",
+     "title": "Base SQL crypto.db",
+     "query": "SELECT ROUND(AVG(close_usd),2) AS avg_close, COUNT(*) AS cnt, MIN(date) AS min_date, MAX(date) AS max_date FROM daily_prices dp JOIN cryptocurrencies c ON dp.crypto_id = c.id WHERE c.symbol='BTC' AND date BETWEEN '2025-01-01' AND '2025-12-31'",
+     "columns": [
+      "avg_close",
+      "cnt",
+      "min_date",
+      "max_date"
+     ],
+     "row_count": 1,
+     "truncated": false,
+     "content": "avg_close | cnt | min_date | max_date\n101636 | 365 | 2025-01-01 | 2025-12-31",
+     "id": "S1",
+     "agent": "sql_agent"
+    }
+   ]
+  }
+ ],
+ "agent_model": "openai/gpt-oss-120b",
+ "timestamp": "2026-12-20 22:38:08"
+}

@@ -1,0 +1,45 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas.  \nLe corpus ne contient aucune donnée sur les prix de clôture moyens du BTC, de l'ETH ou du SOL en 2024.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.314,
+ "latency_s": 1.05,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1038,
+  "output_tokens": 391,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1038,
+    "output_tokens": 391
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "S1",
+ "question": "Quel a été le prix de clôture moyen du BTC, de l'ETH et du SOL en 2024 ?",
+ "category": "sql",
+ "ground_truth": {
+  "numbers": [
+   65963.59,
+   3044.93,
+   155.42
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 3,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:46:27",
+ "agent_model": null
+}

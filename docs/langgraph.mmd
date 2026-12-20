@@ -1,0 +1,37 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guard(input_guard)
+	orchestrator(orchestrator)
+	agent_worker(agent_worker)
+	collect(collect)
+	synthesizer(synthesizer)
+	reflection(reflection)
+	bump_revision(bump_revision)
+	bump_replan(bump_replan)
+	output_guard(output_guard)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guard;
+	agent_worker --> collect;
+	bump_replan --> orchestrator;
+	bump_revision --> synthesizer;
+	collect -.-> agent_worker;
+	collect -.-> synthesizer;
+	input_guard -.-> orchestrator;
+	input_guard -.-> output_guard;
+	orchestrator -.-> agent_worker;
+	orchestrator -.-> output_guard;
+	orchestrator -.-> synthesizer;
+	reflection -.-> bump_replan;
+	reflection -.-> bump_revision;
+	reflection -.-> output_guard;
+	synthesizer -.-> output_guard;
+	synthesizer -.-> reflection;
+	output_guard --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

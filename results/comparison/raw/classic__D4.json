@@ -1,0 +1,56 @@
+{
+ "answer": "On attend la finalité d’une transaction sur Solana pour s’assurer qu’elle est irréversible : une fois le bloc finalisé, il ne peut plus être annulé [Source 4]. La finalité garantit également que le transfert peut être considéré comme réglé, car le bloc est certifié par les validateurs avec un certificat de finalisation [Source 2]. Attendre ce niveau de commitment permet à un système d’enregistrement de marquer la transaction comme « settled » sans devoir attendre un délai supplémentaire, puisque le bloc confirmé et le bloc finalisé sont identiques [Source 2]. De plus, la finalité est atteinte très rapidement (environ 150 ms après la production du bloc, soit bien moins d’une seconde au total) [Source 4]. Ainsi, attendre la finalité combine sécurité (irréversibilité) et rapidité, ce qui est essentiel pour les applications qui doivent confirmer de façon fiable les transferts de valeur.\n\n**Sources :**  \n- Solana Documentation – Settlement and finality, section « Settlement and finality » [Source 2]  \n- Solana Documentation – Confirmation & finality, section « In short » [Source 4]",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 2,
+   "document": "Solana Documentation - Settlement and finality",
+   "location": "section « Settlement and finality »",
+   "url": "https://solana.com/docs/defi/finality"
+  },
+  {
+   "number": 4,
+   "document": "Solana Documentation - Confirmation & finality",
+   "location": "section « In short »",
+   "url": "https://solana.com/docs/core/transactions/confirmation"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.72,
+ "latency_s": 1.24,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 943,
+  "output_tokens": 503,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 943,
+    "output_tokens": 503
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D4",
+ "question": "Pourquoi attend-on la finalité d'une transaction sur Solana ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:42:12",
+ "agent_model": null
+}

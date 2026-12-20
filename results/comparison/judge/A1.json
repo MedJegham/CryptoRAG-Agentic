@@ -1,0 +1,30 @@
+{
+ "question_id": "A1",
+ "labels": {
+  "agentic_full": "A",
+  "classic": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 0,
+   "relevance": 0,
+   "hallucinations": [
+    "Affirme que les données sur la volatilité annualisée et le drawdown maximal du BTC et du SOL en 2025 ne sont pas présentes dans le corpus, alors qu'elles sont fournies dans les faits de référence."
+   ],
+   "comment": ""
+  }
+ }
+}

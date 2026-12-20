@@ -1,0 +1,56 @@
+{
+ "answer": "Solana considère qu’une transaction est définitive dès qu’elle atteint le niveau **finalized**, c’est‑à‑dire lorsqu’elle ne peut plus être inversée par le registre ; ce statut est atteint en moins d’une seconde après le passage de l’état **processed** à **finalized** [Source 3]. Le concept de finalité chez Solana est défini comme le moment où le ledger ne reviendra plus sur le transfert, distinct du simple enregistrement de la transaction comme « settled » [Source 2].  \n\nEn revanche, le corpus fourni ne contient aucune description du mécanisme utilisé par Bitcoin pour déterminer la finalité d’une transaction (par exemple le nombre de confirmations ou la règle des 6 confirmations).  \n\n**Sources :** Solana Documentation – Confirmation & finality, section « In short » (Source 3) ; Solana Documentation – Settlement and finality, section « Payment, settlement, and finality » (Source 2).",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 2,
+   "document": "Solana Documentation - Settlement and finality",
+   "location": "section « Payment, settlement, and finality »",
+   "url": "https://solana.com/docs/defi/finality"
+  },
+  {
+   "number": 3,
+   "document": "Solana Documentation - Confirmation & finality",
+   "location": "section « In short »",
+   "url": "https://solana.com/docs/core/transactions/confirmation"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.6785,
+ "latency_s": 1.23,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 928,
+  "output_tokens": 600,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 928,
+    "output_tokens": 600
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D6",
+ "question": "Compare la manière dont Bitcoin et Solana déterminent qu'une transaction est définitive.",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:45:38",
+ "agent_model": null
+}

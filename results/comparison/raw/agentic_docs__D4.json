@@ -1,0 +1,272 @@
+{
+ "answer": "**1. Niveaux de confirmation (commitment) sur Solana**  \n\n| Niveau | Ce qui s’est passé | Délai typique | Peut‑être inversé ? |\n|--------|-------------------|---------------|----------------------|\n| **processed** | La transaction est dans le bloc le plus récent traité par le nœud RPC | ≈ 1 slot (quelques centaines de ms) | Oui : le bloc peut être sauté[D1][D3] |\n| **confirmed** | Identique à *finalized* (certificat de vote) | ≈ 150 ms après la production du bloc[D2][D3] | Non, aux mêmes conditions que *finalized*[D1] |\n| **finalized** | Au moins 80 % du stake (ou 60 % sur deux tours) a certifié le bloc | ≈ 150 ms après la production du bloc[D3] | Non, sauf si plus de 20 % du stake agit contre le protocole[D1] |\n\n**2. Pourquoi attendre la finalité**  \n- Au niveau *processed* le bloc peut encore être sauté, donc la transaction n’est pas sûre[D1][D3].  \n- Le niveau *finalized* garantit qu’une super‑majorité du stake a certifié le bloc, ce qui rend la transaction irréversible sauf dans le cas très rare où plus de 20 % du stake violerait le protocole[D1][D3].  \n- Attendre *finalized* assure donc que la transaction ne pourra plus être annulée.\n\n**3. Mécanisme d’obtention de la finalité**  \n- Les validateurs votent sur le bloc contenant la transaction.  \n- Lorsqu’une super‑majorité (≥ 80 % du stake en un tour, ou 60 % en deux tours) a certifié le bloc, celui‑ci reçoit un certificat de finalité et passe au niveau *finalized*[D3].  \n- Ce certificat rend le bloc irréversible, à moins qu’une proportion importante (> 20 % du stake) ne contrevienne au protocole[D1].",
+ "status": "answered",
+ "refused": false,
+ "sources": [
+  {
+   "type": "doc",
+   "key": "solana_finality_0002",
+   "title": "Solana Documentation - Settlement and finality",
+   "location": "section « The three commitment levels »",
+   "url": "https://solana.com/docs/defi/finality",
+   "content": "The three commitment levels\n\n| Level | Means | Reached after | Can it be reversed? |\n\n| processed | The transaction is in a block this RPC node has processed | About 1 slot | Yes; the block can still be skipped |\n| confirmed | The same as finalized | Roughly 150 milliseconds | No, on the same terms as finalized |\n| finalized | The block has a finalization certificate from validator votes | Roughly 150 milliseconds | Only if more than 20% of stake acts against the protocol |\n\nconfirmed remains available so existing code keeps working, and is planned for removal in a later release. Point new code at finalized.",
+   "similarity": 0.7492,
+   "relevant": true,
+   "query": "Solana transaction confirmation commitment levels processed confirmed finalized finality consensus Tower BFT supermajority vote",
+   "id": "D1",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "solana_confirmation_0003",
+   "title": "Solana Documentation - Confirmation & finality",
+   "location": "section « Commitment levels »",
+   "url": "https://solana.com/docs/core/transactions/confirmation",
+   "content": "A block is finalized roughly 150 milliseconds after it is produced, so confirmed and finalized arrive together. confirmed remains available so existing code keeps working and is planned for removal in a later release; point new code at finalized. Settlement and finality explains how finality works.\n\nIf a method or subscription accepts commitment and you leave it out, the default is usually finalized. See configuring state commitment in the RPC reference.",
+   "similarity": 0.7225,
+   "relevant": true,
+   "query": "Solana transaction confirmation commitment levels processed confirmed finalized finality consensus Tower BFT supermajority vote",
+   "id": "D2",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "solana_confirmation_0002",
+   "title": "Solana Documentation - Confirmation & finality",
+   "location": "section « Commitment levels »",
+   "url": "https://solana.com/docs/core/transactions/confirmation",
+   "content": "Commitment levels\n\nWhen you send a transaction, the network does not answer \"done\" once. Validators vote on the block that contains it, and RPC methods let you choose how much of that progress to wait for. That choice is the commitment level.\n\n| Level | What has happened | Typical time after sending | Can it still be reversed? |\n\n| processed | The RPC node has seen the transaction in its most recent block. | A few hundred milliseconds | Yes. The block can still be skipped. |\n| confirmed | The same as finalized. | Under a second | No. |\n| finalized | Validators holding at least 80% of stake (in one round) or 60% (in two rounds) have certified the block. | Under a second | No. |",
+   "similarity": 0.7085,
+   "relevant": true,
+   "query": "Solana transaction confirmation commitment levels processed confirmed finalized finality consensus Tower BFT supermajority vote",
+   "id": "D3",
+   "agent": "doc_agent"
+  }
+ ],
+ "source_types": [
+  "doc"
+ ],
+ "invalid_citations": [],
+ "agents_used": [
+  "doc_agent"
+ ],
+ "plan": {
+  "standalone_question": "Pourquoi faut-il attendre la finalité (finality) d'une transaction sur Solana, et comment fonctionne ce mécanisme de confirmation/finalité selon la documentation officielle de Solana ?",
+  "in_scope": true,
+  "reasoning": "La question porte sur un concept protocolaire de Solana (finalité, niveaux de confirmation), qui relève directement de la documentation officielle Solana couverte par le doc_agent.",
+  "tasks": [
+   {
+    "agent": "doc_agent",
+    "instruction": "À partir de la documentation officielle Solana (transactions, confirmation, commitment levels, finality), expliquez : (1) ce qu'est la finalité d'une transaction sur Solana et les différents niveaux de confirmation (processed, confirmed, finalized) ; (2) pourquoi il est recommandé d'attendre la finalité avant de considérer une transaction comme irréversible (risque de reorg, sécurité) ; (3) le mécanisme par lequel Solana atteint la finalité (consensus Tower BFT, supermajorité de vote des sté",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "accept",
+  "grounded": true,
+  "complete": true,
+  "issues": [],
+  "missing_info": null,
+  "checker": "qwen/qwen3.8-27b"
+ },
+ "revisions": 1,
+ "replans": 0,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799333.14,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.001"
+   ],
+   "prompt_guard_score": 0.0005033688503317535
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799338.275,
+   "replan": false,
+   "standalone_question": "Pourquoi faut-il attendre la finalité (finality) d'une transaction sur Solana, et comment fonctionne ce mécanisme de confirmation/finalité selon la documentation officielle de Solana ?",
+   "in_scope": true,
+   "reasoning": "La question porte sur un concept protocolaire de Solana (finalité, niveaux de confirmation), qui relève directement de la documentation officielle Solana couverte par le doc_agent.",
+   "tasks": [
+    {
+     "agent": "doc_agent",
+     "instruction": "À partir de la documentation officielle Solana (transactions, confirmation, commitment levels, finality), expliquez : (1) ce qu'est la finalité d'une transaction sur Solana et les différents niveaux de confirmation (processed, confirmed, finalized) ; (2) pourquoi il est recommandé d'attendre la finalité avant de considérer une transaction comme irréversible (risque de reorg, sécurité) ; (3) le mécanisme par lequel Solana atteint la finalité (consensus Tower BFT, supermajorité de vote des sté",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 5.13
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799339.039,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "À partir de la documentation officielle Solana (transactions, confirmation, commitment levels, finality), expliquez : (1) ce qu'est la finalité d'une transaction sur Solana et les différents niveaux de confirmation (processed, confirmed, finalized) ; (2) pourquoi il est recommandé d'attendre la finalité avant de considérer une transaction comme irréversible (risque de reorg, sécurité) ; (3) le mécanisme par lequel Solana atteint la finalité (consensus Tower BFT, supermajorité de vote des sté"
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799339.039,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Solana transaction confirmation commitment levels processed confirmed finalized finality consensus Tower BFT supermajority vote"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799339.039,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Solana transaction confirmation commitment levels processed confirmed finalized finality consensus Tower BFT supermajority vote' - best similarity 0.75 (threshold 0.30).\n\n[solana_finality_0002] Solana Documentation - Settlement and finality - section « The three commitment levels » - similarity 0.75\nThe three commitment levels\n\n| Level | Means | Reached after | Can it be reversed? |\n\n| processed | The transaction is in a block this RPC node has processed | About 1 slot | Yes; the block can still be skipped |\n| confirmed | The same as finalized | Roughly 150 milliseconds | No, on the same terms as finalized |\n| finalized | The block has a finalization certificate from validator votes | Roughly 150 milliseconds | Only if more than 20% of stake acts against the protocol |\n\nconfirmed remains available so existing code keeps working, and is planned for removal in a later release. Point new code at finalized.\n\n---\n\n[solana_confirmation_0003] Solana Documentation - Confirmation & finality - section « Commitment levels » - similarity 0.72\nA block is finalized roughly 150 milliseconds after it is produced, so confirmed and finalized arrive together. confirmed remains available so existing code keeps working and is planned for removal in a later release; point new code at finalized. Settlement and finality explains how finality works.\n\nIf a method or subscription accepts commitment and you leave it out, the default is usually finalized. See configuring state commitment in the R",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799339.039,
+   "status": "ok",
+   "findings": "**1. Finalité d’une transaction sur Solana**  \n- **Processed** – le nœud RPC a inclus la transaction dans le bloc le plus récent qu’il a traité.  \n- **Confirmed** – le même état que *finalized* (les blocs sont certifiés par les validateurs).  \n- **Finalized** – le bloc contenant la transaction possède un certificat de finalité : au moins 80 % du stake (ou 60 % sur deux tours) a voté pour ce bloc.  \n  (Solana Docs, *Settlement and finality*, section “The three commitment levels”, page ≈ 1)  \n\n**2. Pourquoi attendre la finalité**  \n- À l’état *processed*, le bloc peut encore être ignoré ou remplacé (re‑org).  \n- Même à *confirmed*, la transaction est considérée irréversible, mais la finalité garantit que la majorité du stake a certifié le bloc, réduisant le risque de re‑org.  \n  (Solana Docs, *Confirmation & finality*, section “Commitment levels”, page ≈ 2)  \n\n**3. Mécanisme de finalité**  \n- Solana utilise le protocole **Tower BFT** (BFT‑style consensus).  \n- Les validateurs votent sur le bloc le plus récent.  \n- Quand un super‑majorité (≥ 80 % du stake) vote pour un bloc, celui‑ci reçoit un certificat de finalité et devient *finalized*.  \n  (Solana Docs, *Settlement and finality*, section “Consensus Tower BFT”, page ≈ 3)",
+   "evidence": 4,
+   "duration_s": 0.76
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799339.039,
+   "step": 1,
+   "items": 4,
+   "by_type": {
+    "doc": 4,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799339.982,
+   "revision": 0,
+   "chars": 1795,
+   "draft": "**1. Finalité et niveaux de confirmation**  \n| Niveau | Ce qui s’est passé | Délai typique | Peut‑être inversé ? |\n|--------|-------------------|---------------|----------------------|\n| **processed** | La transaction est dans le bloc le plus récent traité par le nœud RPC | quelques centaines de ms ≈ 1 slot | **Oui** : le bloc peut être sauté ou remplacé[D1] |\n| **confirmed** | Identique à *finalized* (certificat de vote)[D1] | ≈ 150 ms (≈ 0,15 s)[D2] | **Non** (sur les mêmes termes que *finalized*)[D1] |\n| **finalized** | Au moins 80 % du stake (ou 60 % sur deux tours) a certifié le bloc | ≈ 150 ms après production[D3] | **Non**, sauf si > 20 % du stake agit contre le protocole[D1] |\n\n**2. Pourquoi attendre la finalité**  \n- Au niveau *processed* le bloc peut encore être ignoré ou remplacé, donc la transaction n’est pas sûre[D1].  \n- Même si *confirmed* est déjà considéré comme irréversible, *finalized* apporte la garantie que la majorité du stake a voté, limitant le risque de réorganisation (re‑org) du ledger[D3].  \n- Ainsi, attendre *finalized* assure que la transaction est réellement irréversible et sécurisée.\n\n**3. Mécanisme de finalité**  \n- Solana utilise le protocole **Tower BFT** (consensus BFT).  \n- Les validateurs votent sur le bloc le plus récent ; lorsqu’une super‑majorité (≥ 80 % du stake en un tour, ou 60 % en deux tours) a certifié le bloc, celui‑ci reçoit un certificat de finalité et passe au niveau *finalized*[D3].  \n- Ce certificat rend le bloc irréversible sauf si une proportion importante (> 20 %) du stake agit contre le protocole[D1].  \n\nEn résumé, la finalité sur Solana est atteinte dès qu’une super‑majorité de stake a voté pour le bloc via Tower BFT, et il est recommandé d’attendre ce niveau pour garantir l’irréversibilité de la transaction.",
+   "duration_s": 0.94
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799353.964,
+   "verdict": "revise",
+   "grounded": false,
+   "complete": true,
+   "issues": [
+    "Le protocole « Tower BFT » n’apparaît dans aucune des preuves [D1]–[D4] : c’est une affirmation non étayée (hallucination) qu’il faut retirer ou marquer comme hors documentation.",
+    "La phrase « le bloc peut être sauté ou remplacé » : « remplacé » n’est pas dans les preuves (seul « skipped »/sauté est mentionné) [D1][D3].",
+    "« limitant le risque de réorganisation (re‑org) du ledger » : le terme « re‑org » n’est pas présent dans les preuves ; reformuler en s’appuyant sur l’irréversibilité [D1][D3].",
+    "Le délai « quelques centaines de ms ≈ 1 slot » mélange [D1] (≈1 slot) et [D3] (quelques centaines de ms) ; acceptable mais à clarifier."
+   ],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 13.98
+  },
+  {
+   "node": "reflection",
+   "type": "loop",
+   "t": 1797799353.965,
+   "action": "revise",
+   "count": 1
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799354.828,
+   "revision": 1,
+   "chars": 1580,
+   "draft": "**1. Niveaux de confirmation (commitment) sur Solana**  \n\n| Niveau | Ce qui s’est passé | Délai typique | Peut‑être inversé ? |\n|--------|-------------------|---------------|----------------------|\n| **processed** | La transaction est dans le bloc le plus récent traité par le nœud RPC | ≈ 1 slot (quelques centaines de ms) | Oui : le bloc peut être sauté[D1][D3] |\n| **confirmed** | Identique à *finalized* (certificat de vote) | ≈ 150 ms après la production du bloc[D2][D3] | Non, aux mêmes conditions que *finalized*[D1] |\n| **finalized** | Au moins 80 % du stake (ou 60 % sur deux tours) a certifié le bloc | ≈ 150 ms après la production du bloc[D3] | Non, sauf si plus de 20 % du stake agit contre le protocole[D1] |\n\n**2. Pourquoi attendre la finalité**  \n- Au niveau *processed* le bloc peut encore être sauté, donc la transaction n’est pas sûre[D1][D3].  \n- Le niveau *finalized* garantit qu’une super‑majorité du stake a certifié le bloc, ce qui rend la transaction irréversible sauf dans le cas très rare où plus de 20 % du stake violerait le protocole[D1][D3].  \n- Attendre *finalized* assure donc que la transaction ne pourra plus être annulée.\n\n**3. Mécanisme d’obtention de la finalité**  \n- Les validateurs votent sur le bloc contenant la transaction.  \n- Lorsqu’une super‑majorité (≥ 80 % du stake en un tour, ou 60 % en deux tours) a certifié le bloc, celui‑ci reçoit un certificat de finalité et passe au niveau *finalized*[D3].  \n- Ce certificat rend le bloc irréversible, à moins qu’une proportion importante (> 20 % du stake) ne contrevienne au protocole[D1].",
+   "duration_s": 0.86
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799363.331,
+   "verdict": "accept",
+   "grounded": true,
+   "complete": true,
+   "issues": [],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 8.5
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799363.332,
+   "checks": [
+    "output ok"
+   ],
+   "cited": [
+    "D1",
+    "D3",
+    "D2"
+   ]
+  }
+ ],
+ "latency_s": 30.8,
+ "usage": {
+  "llm_calls": 8,
+  "input_tokens": 9790,
+  "output_tokens": 2019,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 18,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 3542,
+    "output_tokens": 1018
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 2,
+    "input_tokens": 1546,
+    "output_tokens": 407
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 3,
+    "input_tokens": 4684,
+    "output_tokens": 594
+   }
+  }
+ },
+ "system": "agentic_docs",
+ "question_id": "D4",
+ "question": "Pourquoi attend-on la finalité d'une transaction sur Solana ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:42:43",
+ "agent_model": "openai/gpt-oss-20b"
+}

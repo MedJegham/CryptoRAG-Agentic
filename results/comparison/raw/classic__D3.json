@@ -1,0 +1,68 @@
+{
+ "answer": "Une transaction Ethereum est un paquet de données signé qui indique le destinataire du message, le montant d’ether à transférer, un champ de données optionnel, ainsi que les limites de gaz (STARTGAS) et le prix du gaz (GASPRICE) [Source 3].  \nLorsque le destinataire de la transaction est un compte contractuel, le message reçu active le code du contrat [Source 2].  \nLe code du contrat, écrit en bytecode EVM, s’exécute alors dans la machine virtuelle d’Ethereum, qui parcourt les opérations du bytecode en incrémentant le compteur de programme jusqu’à la fin ou une instruction d’arrêt [Source 4].  \nCette exécution fait partie de la fonction de transition d’état du protocole, qui est appliquée lors de la validation du bloc contenant la transaction [Source 1].  \nTous les nœuds du réseau téléchargent le bloc, valident la transaction et exécutent le code du contrat afin d’obtenir le même nouvel état partagé [Source 1].  \nPendant l’exécution, le contrat peut lire et écrire dans son stockage interne, manipuler la pile et la mémoire, et même envoyer d’autres messages ou créer de nouveaux contrats [Source 2][Source 4].  \nLe processus consomme du gaz, payé par l’expéditeur selon le GASPRICE indiqué dans la transaction, ce qui garantit que l’exécution a un coût économique [Source 3].  \nAinsi, une transaction signée depuis un compte externe, adressée à un compte contractuel, déclenche l’exécution du code du contrat sur chaque nœud lors de la validation du bloc.  \n\n**Sources :** Source 1 (Ethereum Whitepaper – Blockchain and Mining), Source 2 (Ethereum Whitepaper – Ethereum Accounts), Source 3 (Ethereum Whitepaper – Messages and Transactions), Source 4 (Ethereum Whitepaper – Code Execution).",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 1,
+   "document": "Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform",
+   "location": "section « Ethereum > Blockchain and Mining »",
+   "url": "https://ethereum.org/en/whitepaper/"
+  },
+  {
+   "number": 2,
+   "document": "Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform",
+   "location": "section « Ethereum > Ethereum Accounts »",
+   "url": "https://ethereum.org/en/whitepaper/"
+  },
+  {
+   "number": 3,
+   "document": "Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform",
+   "location": "section « Ethereum > Messages and Transactions »",
+   "url": "https://ethereum.org/en/whitepaper/"
+  },
+  {
+   "number": 4,
+   "document": "Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform",
+   "location": "section « Ethereum > Code Execution »",
+   "url": "https://ethereum.org/en/whitepaper/"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.5568,
+ "latency_s": 1.66,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1167,
+  "output_tokens": 654,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1167,
+    "output_tokens": 654
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D3",
+ "question": "Expliquez comment une transaction Ethereum peut déclencher l'exécution d'un smart contract.",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:40:47",
+ "agent_model": null
+}

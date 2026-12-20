@@ -1,0 +1,38 @@
+{
+ "question_id": "D5",
+ "labels": {
+  "agentic_docs": "A",
+  "classic": "B",
+  "agentic_full": "C"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_docs": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "agentic_full": {
+   "label": "C",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  }
+ }
+}

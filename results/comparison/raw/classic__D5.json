@@ -1,0 +1,41 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas.  \nLe corpus ne contient aucune donnée ni prévision concernant le prix futur du Bitcoin, notamment pour le 31 décembre 2030.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.3442,
+ "latency_s": 0.87,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 998,
+  "output_tokens": 340,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 998,
+    "output_tokens": 340
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D5",
+ "question": "Quel sera le prix du Bitcoin le 31 décembre 2030 ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:43:24",
+ "agent_model": null
+}

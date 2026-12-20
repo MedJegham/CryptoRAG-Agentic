@@ -1,0 +1,55 @@
+{
+ "answer": "Le whitepaper Bitcoin explique que la récompense des mineurs provient d’une transaction spéciale, la première du bloc, qui crée de nouvelles pièces attribuées au créateur du bloc, assurant ainsi une incitation économique et la distribution initiale des bitcoins : « By convention, the first transaction in a block is a special transaction that starts a new coin owned by the creator of the block… » [Source 4].  \n\nLe document précise également que cette création de nouvelles pièces est constante et comparable à l’extraction d’or, le coût étant fourni en temps CPU et en électricité : « The steady addition of a constant of amount of new coins is analogous to gold miners expending resources… » [Source 4].  \n\nEn revanche, le corpus fourni ne contient aucune information sur le nombre de halvings qui ont eu lieu ni leurs dates ; ces données ne sont pas présentes dans les passages cités.  \n\nSources : Source 4.",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 4,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 4",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.3671,
+ "latency_s": 1.35,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1092,
+  "output_tokens": 583,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1092,
+    "output_tokens": 583
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "C1",
+ "question": "Comment le whitepaper Bitcoin décrit-il la récompense des mineurs, et combien de halvings ont eu lieu selon la base de données (avec leurs dates) ?",
+ "category": "combo2",
+ "ground_truth": {
+  "numbers": [],
+  "dates": [
+   "2012-11-28",
+   "2016-07-09",
+   "2020-05-11",
+   "2024-04-20"
+  ]
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 4,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:48:56",
+ "agent_model": null
+}

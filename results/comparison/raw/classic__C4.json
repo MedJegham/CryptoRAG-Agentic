@@ -1,0 +1,53 @@
+{
+ "answer": "La finalité d’une transaction Solana décrit les étapes que celle‑ci franchit : d’abord **processed**, puis **confirmed**, et enfin **finalized** lorsqu’elle est inscrite de façon irréversible dans l’état du réseau [Source 3]. Le niveau d’engagement (commitment) à attendre dépend du degré de confiance requis : « processed » garantit seulement que la transaction a été reçue, « confirmed » assure qu’elle a été validée par un quorum de votes, et « finalized » indique qu’elle ne pourra plus être réorganisée. Le passage d’un état à l’autre est géré par le mécanisme de consensus de Solana, qui utilise des votes de validateurs pour atteindre la finalité. La documentation ne fournit pas de chiffres précis sur le nombre ou la durée totale des pannes enregistrées dans la base de données, ni sur les dernières actualités concernant la fiabilité du réseau — ces informations ne figurent pas dans le corpus fourni. Par conséquent, je ne peux pas répondre à ces deux parties de la question.  \n\n**Sources :** Solana Documentation – Confirmation & finality [Source 3].",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [
+  {
+   "number": 3,
+   "document": "Solana Documentation - Confirmation & finality",
+   "location": "section « Confirmation & finality »",
+   "url": "https://solana.com/docs/core/transactions/confirmation"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.6589,
+ "latency_s": 1.72,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 939,
+  "output_tokens": 604,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 939,
+    "output_tokens": 604
+   }
+  }
+ },
+ "agent_model": null,
+ "system": "classic",
+ "question_id": "C4",
+ "question": "Explique la finalité des transactions Solana selon la documentation, donne le nombre et la durée totale des pannes Solana enregistrées dans la base, et indique les dernières actualités sur la fiabilité du réseau Solana.",
+ "category": "combo3",
+ "ground_truth": {
+  "numbers": [
+   5.0,
+   52.5
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 2,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 22:00:58"
+}

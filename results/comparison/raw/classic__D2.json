@@ -1,0 +1,68 @@
+{
+ "answer": "Le Proof of Work (PoW) sert de mécanisme de consensus distribué en obligeant chaque nœud à prouver qu’il a dépensé une quantité de travail informatique pour créer un bloc [Source 2].  \nCe travail consiste à faire varier un nonce jusqu’à obtenir un hachage du bloc qui commence par un nombre requis de bits à zéro, ce qui rend la recherche exponentiellement difficile [Source 2].  \nUne fois le PoW trouvé, le bloc ne peut plus être modifié sans refaire le PoW du bloc et de tous les blocs qui le suivent [Source 3].  \nLe PoW garantit que la chaîne la plus longue, c’est‑à‑dire celle avec le plus grand effort de travail, représente la décision majoritaire du réseau [Source 1].  \nSi la majorité de la puissance CPU appartient à des nœuds honnêtes, leur chaîne croît plus rapidement que toute chaîne concurrente, rendant les attaques impraticables [Source 1].  \nLe PoW empêche également les attaques basées sur le nombre d’adresses IP en assurant un principe « un CPU, un vote » [Source 1].  \nDans le protocole réseau, chaque nœud travaille sur le PoW, diffuse le bloc trouvé, les autres nœuds l’acceptent s’il est valide, puis ils commencent le PoW du bloc suivant [Source 4].\n\n**Sources :** Source 1 (p. 3), Source 2 (p. 3), Source 3 (p. 3), Source 4 (p. 3).",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 1,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+   "number": 2,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+   "number": 3,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+   "number": 4,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.5169,
+ "latency_s": 1.54,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1091,
+  "output_tokens": 889,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1091,
+    "output_tokens": 889
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D2",
+ "question": "Quel est le rôle du Proof of Work dans Bitcoin ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:39:32",
+ "agent_model": null
+}

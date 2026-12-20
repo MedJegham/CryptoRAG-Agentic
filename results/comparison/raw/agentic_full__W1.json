@@ -1,0 +1,271 @@
+{
+ "answer": "Les sources consultées ne précisent pas les actualités récentes (novembre‑décembre 2026) concernant les ETF spot Solana (SOL) aux États‑Unis : statut auprès de la SEC, émetteurs, lancements, flux ou volumes. Sans données disponibles, je ne peux pas fournir d’informations factuelles sur ces points.\n\n> ⚠️ Contrôle qualité : points non entièrement vérifiés après 0 révision(s) : No evidence collected.",
+ "status": "answered_with_warnings",
+ "refused": false,
+ "sources": [],
+ "source_types": [],
+ "invalid_citations": [],
+ "agents_used": [
+  "web_agent"
+ ],
+ "plan": {
+  "standalone_question": "Quelles sont les dernières actualités (novembre-décembre 2026) concernant les ETF spot Solana (SOL) aux États-Unis : statut auprès de la SEC, émetteurs, lancements, flux et volumes ?",
+  "in_scope": true,
+  "reasoning": "The first web search failed (iteration limit). The question is purely about recent news (after the database cutoff 2026-12-19), so only the web_agent can help. I will reformulate with different, simpler English keywords and a more focused instruction to avoid the previous failure.",
+  "tasks": [
+   {
+    "agent": "web_agent",
+    "instruction": "Search the web for recent news about US spot Solana ETFs. Use short, simple queries such as: 'Solana ETF news', 'SOL spot ETF SEC approval', 'Grayscale Solana ETF', 'Solana ETF launch 2026'. Prioritize results from November and December 2026. Report as dated bullet points: (1) whether the SEC has approved or denied spot Solana ETF applications, (2) which issuers (Grayscale, 21Shares, Bitwise, Fidelity, VanEck, etc.) have filed or launched funds, (3) any fund launch dates, trading volumes or ",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "more_info",
+  "grounded": true,
+  "complete": false,
+  "issues": [
+   "No evidence collected."
+  ],
+  "missing_info": "No source returned usable information: reformulate the searches.",
+  "checker": "rules"
+ },
+ "revisions": 0,
+ "replans": 1,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799647.161,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.000"
+   ],
+   "prompt_guard_score": 0.00040483757038600743
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799649.15,
+   "replan": false,
+   "standalone_question": "Quelles sont les dernières actualités (décembre 2026) concernant les ETF Solana (SOL) aux États-Unis : approbations, rejets, dépôts/retraits, et évolutions récentes ?",
+   "in_scope": true,
+   "reasoning": "The question asks for the latest news on US Solana ETFs, which is recent/current information (after 2026-12-19 or very recent) not reliably in the document corpus or the SQL database (which only has dated network_events up to 2026-12-19). The web_agent is the appropriate source for current news.",
+   "tasks": [
+    {
+     "agent": "web_agent",
+     "instruction": "Search the web for the latest news (as of December 2026) about Solana (SOL) spot ETFs in the United States. Cover: SEC approval/denial status of Solana ETF applications, which issuers have filed or launched (e.g., Grayscale, 21Shares, Bitwise, Fidelity, VanEck), any recent fund launches, trading volumes or net inflows/outflows, and any regulatory developments. Provide dated, sourced bullet points of the most recent items (prioritize news from November-December 2026).",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 1.99
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799684.78,
+   "agent": "web_agent",
+   "step": 1,
+   "instruction": "Search the web for the latest news (as of December 2026) about Solana (SOL) spot ETFs in the United States. Cover: SEC approval/denial status of Solana ETF applications, which issuers have filed or launched (e.g., Grayscale, 21Shares, Bitwise, Fidelity, VanEck), any recent fund launches, trading volumes or net inflows/outflows, and any regulatory developments. Provide dated, sourced bullet points of the most recent items (prioritize news from November-December 2026)."
+  },
+  {
+   "node": "web_agent",
+   "type": "error",
+   "t": 1797799684.78,
+   "agent": "web_agent",
+   "output": "iteration limit reached"
+  },
+  {
+   "node": "web_agent",
+   "type": "result",
+   "t": 1797799684.78,
+   "status": "error",
+   "findings": "AGENT ERROR: iteration limit reached",
+   "evidence": 0,
+   "duration_s": 35.63
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799684.781,
+   "step": 1,
+   "items": 0,
+   "by_type": {
+    "doc": 0,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799685.085,
+   "revision": 0,
+   "chars": 264,
+   "draft": "Les sources consultées ne précisent pas les actualités de décembre 2026 concernant les ETF Solana (SOL) aux États‑Unis : aucune information sur des approbations, des rejets, des dépôts/retraits ou des évolutions récentes n’est disponible dans les données fournies.",
+   "duration_s": 0.3
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799685.085,
+   "verdict": "more_info",
+   "grounded": true,
+   "complete": false,
+   "issues": [
+    "No evidence collected."
+   ],
+   "missing_info": "No source returned usable information: reformulate the searches.",
+   "checker": "rules",
+   "duration_s": 0.0
+  },
+  {
+   "node": "reflection",
+   "type": "loop",
+   "t": 1797799685.086,
+   "action": "re-plan",
+   "count": 1
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799686.852,
+   "replan": true,
+   "standalone_question": "Quelles sont les dernières actualités (novembre-décembre 2026) concernant les ETF spot Solana (SOL) aux États-Unis : statut auprès de la SEC, émetteurs, lancements, flux et volumes ?",
+   "in_scope": true,
+   "reasoning": "The first web search failed (iteration limit). The question is purely about recent news (after the database cutoff 2026-12-19), so only the web_agent can help. I will reformulate with different, simpler English keywords and a more focused instruction to avoid the previous failure.",
+   "tasks": [
+    {
+     "agent": "web_agent",
+     "instruction": "Search the web for recent news about US spot Solana ETFs. Use short, simple queries such as: 'Solana ETF news', 'SOL spot ETF SEC approval', 'Grayscale Solana ETF', 'Solana ETF launch 2026'. Prioritize results from November and December 2026. Report as dated bullet points: (1) whether the SEC has approved or denied spot Solana ETF applications, (2) which issuers (Grayscale, 21Shares, Bitwise, Fidelity, VanEck, etc.) have filed or launched funds, (3) any fund launch dates, trading volumes or ",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 1.76
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799734.334,
+   "agent": "web_agent",
+   "step": 1,
+   "instruction": "Search the web for recent news about US spot Solana ETFs. Use short, simple queries such as: 'Solana ETF news', 'SOL spot ETF SEC approval', 'Grayscale Solana ETF', 'Solana ETF launch 2026'. Prioritize results from November and December 2026. Report as dated bullet points: (1) whether the SEC has approved or denied spot Solana ETF applications, (2) which issuers (Grayscale, 21Shares, Bitwise, Fidelity, VanEck, etc.) have filed or launched funds, (3) any fund launch dates, trading volumes or "
+  },
+  {
+   "node": "web_agent",
+   "type": "error",
+   "t": 1797799734.334,
+   "agent": "web_agent",
+   "output": "iteration limit reached"
+  },
+  {
+   "node": "web_agent",
+   "type": "result",
+   "t": 1797799734.334,
+   "status": "error",
+   "findings": "AGENT ERROR: iteration limit reached",
+   "evidence": 0,
+   "duration_s": 47.48
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799734.335,
+   "step": 1,
+   "items": 0,
+   "by_type": {
+    "doc": 0,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799734.704,
+   "revision": 0,
+   "chars": 298,
+   "draft": "Les sources consultées ne précisent pas les actualités récentes (novembre‑décembre 2026) concernant les ETF spot Solana (SOL) aux États‑Unis : statut auprès de la SEC, émetteurs, lancements, flux ou volumes. Sans données disponibles, je ne peux pas fournir d’informations factuelles sur ces points.",
+   "duration_s": 0.37
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799734.704,
+   "verdict": "more_info",
+   "grounded": true,
+   "complete": false,
+   "issues": [
+    "No evidence collected."
+   ],
+   "missing_info": "No source returned usable information: reformulate the searches.",
+   "checker": "rules",
+   "duration_s": 0.0
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799734.705,
+   "checks": [
+    "output ok",
+    "reflection warnings shown"
+   ],
+   "cited": []
+  }
+ ],
+ "latency_s": 88.13,
+ "usage": {
+  "llm_calls": 15,
+  "input_tokens": 20434,
+  "output_tokens": 1319,
+  "errors": 0,
+  "rate_limit_wait_s": 11.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 24,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1348,
+    "output_tokens": 173
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 10,
+    "input_tokens": 16197,
+    "output_tokens": 502
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 2,
+    "input_tokens": 2865,
+    "output_tokens": 644
+   }
+  }
+ },
+ "system": "agentic_full",
+ "question_id": "W1",
+ "question": "Quelles sont les dernières actualités concernant les ETF Solana aux États-Unis ?",
+ "category": "web",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:48:54",
+ "agent_model": "openai/gpt-oss-20b"
+}

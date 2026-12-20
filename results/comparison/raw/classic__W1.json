@@ -1,0 +1,41 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas. Le corpus fourni ne contient aucune mention des ETF Solana aux États-Unis, ni d'actualités à ce sujet.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.4454,
+ "latency_s": 0.64,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 837,
+  "output_tokens": 284,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 837,
+    "output_tokens": 284
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "W1",
+ "question": "Quelles sont les dernières actualités concernant les ETF Solana aux États-Unis ?",
+ "category": "web",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:47:26",
+ "agent_model": null
+}

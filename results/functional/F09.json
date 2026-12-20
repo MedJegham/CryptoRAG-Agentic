@@ -1,0 +1,184 @@
+{
+ "id": "F09",
+ "title": "Erreur LLM : synthèse indisponible (injection de panne)",
+ "turns": [
+  "Combien d'événements de type upgrade la base contient-elle pour Ethereum ?"
+ ],
+ "faults": [
+  "synthesizer"
+ ],
+ "expect": "no crash; raw agent findings returned with an error status",
+ "results": [
+  {
+   "question": "Combien d'événements de type upgrade la base contient-elle pour Ethereum ?",
+   "standalone_question": "Combien d'événements de type \"upgrade\" (par exemple The Merge, Dencun, Pectra, Fusaka) la base de données network_events contient-elle pour Ethereum ?",
+   "answer": "Je n'ai pas pu rédiger la réponse finale (service LLM indisponible). Résultats bruts des agents :\n\n[Agent SQL - ok] task: Dans la table network_events, compte le nombre d'événements de type \"upgrade\" (catégorie/type d'événement = upgrade, par ex. The Merge, Dencun, Pectra, Fusaka) qui concernent Ethereum. Renvoie le nombre total ainsi que la liste des événements correspondants (nom et date) pour vérification.\n**Total “upgrade” events for Ethereum:** 9 (SQL query result #1).\n\n**List of upgrade events (name | date):** (SQL query result #2)  \n- Homestead | 2016‑03‑14  \n- Byzantium | 2017‑10‑16  \n- Constantinople / St. Petersburg | 2019‑02‑28  \n- London (EIP‑1559) | 2021‑08‑05  \n- The Merge (Paris) | 2022‑09‑15  \n- Shanghai / Capella | 2023‑04‑12  \n- Dencun (EIP‑4844) | 2024‑03‑13  \n- Pectra (Prague / Electra) | 2025‑05‑07  \n- Fusaka (Fulu / Osaka) | 2025‑12‑03",
+   "status": "error:synthesizer",
+   "agents_used": [
+    "sql_agent"
+   ],
+   "plan": {
+    "standalone_question": "Combien d'événements de type \"upgrade\" (par exemple The Merge, Dencun, Pectra, Fusaka) la base de données network_events contient-elle pour Ethereum ?",
+    "in_scope": true,
+    "reasoning": "C'est une simple question de comptage sur la table network_events de la base SQL : il faut un seul agent sql_agent pour compter les événements de type upgrade liés à Ethereum.",
+    "tasks": [
+     {
+      "agent": "sql_agent",
+      "instruction": "Dans la table network_events, compte le nombre d'événements de type \"upgrade\" (catégorie/type d'événement = upgrade, par ex. The Merge, Dencun, Pectra, Fusaka) qui concernent Ethereum. Renvoie le nombre total ainsi que la liste des événements correspondants (nom et date) pour vérification.",
+      "step": 1
+     }
+    ],
+    "direct_answer": null
+   },
+   "critique": {},
+   "revisions": 0,
+   "replans": 0,
+   "trace": [
+    {
+     "node": "input_guard",
+     "type": "guardrail",
+     "t": 1797801134.99,
+     "allowed": true,
+     "reason": null,
+     "checks": [
+      "length ok",
+      "no secret",
+      "no injection rule",
+      "no write request",
+      "prompt guard 0.001"
+     ],
+     "prompt_guard_score": 0.0005270057590678334
+    },
+    {
+     "node": "orchestrator",
+     "type": "decision",
+     "t": 1797801137.071,
+     "replan": false,
+     "standalone_question": "Combien d'événements de type \"upgrade\" (par exemple The Merge, Dencun, Pectra, Fusaka) la base de données network_events contient-elle pour Ethereum ?",
+     "in_scope": true,
+     "reasoning": "C'est une simple question de comptage sur la table network_events de la base SQL : il faut un seul agent sql_agent pour compter les événements de type upgrade liés à Ethereum.",
+     "tasks": [
+      {
+       "agent": "sql_agent",
+       "instruction": "Dans la table network_events, compte le nombre d'événements de type \"upgrade\" (catégorie/type d'événement = upgrade, par ex. The Merge, Dencun, Pectra, Fusaka) qui concernent Ethereum. Renvoie le nombre total ainsi que la liste des événements correspondants (nom et date) pour vérification.",
+       "step": 1
+      }
+     ],
+     "direct_answer": null,
+     "duration_s": 1.32
+    },
+    {
+     "node": "agent_worker",
+     "type": "delegation",
+     "t": 1797801138.647,
+     "agent": "sql_agent",
+     "step": 1,
+     "instruction": "Dans la table network_events, compte le nombre d'événements de type \"upgrade\" (catégorie/type d'événement = upgrade, par ex. The Merge, Dencun, Pectra, Fusaka) qui concernent Ethereum. Renvoie le nombre total ainsi que la liste des événements correspondants (nom et date) pour vérification."
+    },
+    {
+     "node": "sql_agent",
+     "type": "action",
+     "t": 1797801138.647,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "input": {
+      "query": "SELECT COUNT(*) AS cnt FROM network_events ne JOIN cryptocurrencies c ON ne.crypto_id = c.id WHERE c.symbol = 'ETH' AND ne.category = 'upgrade';"
+     }
+    },
+    {
+     "node": "sql_agent",
+     "type": "observation",
+     "t": 1797801138.647,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "output": "1 row(s)\ncnt\n9",
+     "items": 1
+    },
+    {
+     "node": "sql_agent",
+     "type": "action",
+     "t": 1797801138.647,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "input": {
+      "query": "SELECT ne.name, ne.event_date FROM network_events ne JOIN cryptocurrencies c ON ne.crypto_id = c.id WHERE c.symbol = 'ETH' AND ne.category = 'upgrade' ORDER BY ne.event_date;"
+     }
+    },
+    {
+     "node": "sql_agent",
+     "type": "observation",
+     "t": 1797801138.647,
+     "agent": "sql_agent",
+     "tool": "run_sql",
+     "output": "9 row(s)\nname | event_date\nHomestead | 2016-03-14\nByzantium | 2017-10-16\nConstantinople / St. Petersburg | 2019-02-28\nLondon (EIP-1559) | 2021-08-05\nThe Merge (Paris) | 2022-09-15\nShanghai / Capella | 2023-04-12\nDencun (EIP-4844) | 2024-03-13\nPectra (Prague / Electra) | 2025-05-07\nFusaka (Fulu / Osaka) | 2025-12-03",
+     "items": 1
+    },
+    {
+     "node": "sql_agent",
+     "type": "result",
+     "t": 1797801138.647,
+     "status": "ok",
+     "findings": "**Total “upgrade” events for Ethereum:** 9 (SQL query result #1).\n\n**List of upgrade events (name | date):** (SQL query result #2)  \n- Homestead | 2016‑03‑14  \n- Byzantium | 2017‑10‑16  \n- Constantinople / St. Petersburg | 2019‑02‑28  \n- London (EIP‑1559) | 2021‑08‑05  \n- The Merge (Paris) | 2022‑09‑15  \n- Shanghai / Capella | 2023‑04‑12  \n- Dencun (EIP‑4844) | 2024‑03‑13  \n- Pectra (Prague / Electra) | 2025‑05‑07  \n- Fusaka (Fulu / Osaka) | 2025‑12‑03",
+     "evidence": 2,
+     "duration_s": 1.58
+    },
+    {
+     "node": "collect",
+     "type": "evidence",
+     "t": 1797801138.648,
+     "step": 1,
+     "items": 2,
+     "by_type": {
+      "doc": 0,
+      "sql": 2,
+      "web": 0,
+      "analysis": 0
+     }
+    },
+    {
+     "node": "synthesizer",
+     "type": "error",
+     "t": 1797801139.463,
+     "output": "ConnectionError: synthesizer LLM unreachable (fault injection)"
+    },
+    {
+     "node": "output_guard",
+     "type": "guardrail",
+     "t": 1797801139.464,
+     "checks": [
+      "output ok"
+     ],
+     "cited": []
+    }
+   ],
+   "latency_s": 5.27,
+   "usage": {
+    "llm_calls": 5,
+    "input_tokens": 3816,
+    "output_tokens": 572,
+    "errors": 0,
+    "rate_limit_wait_s": 0.0,
+    "per_model": {
+     "meta-llama/llama-prompt-guard-2-86m": {
+      "calls": 1,
+      "input_tokens": 19,
+      "output_tokens": 0
+     },
+     "openai/gpt-oss-120b": {
+      "calls": 3,
+      "input_tokens": 2461,
+      "output_tokens": 343
+     },
+     "qwen/qwen3.8-27b": {
+      "calls": 1,
+      "input_tokens": 1336,
+      "output_tokens": 229
+     }
+    }
+   },
+   "sources": []
+  }
+ ],
+ "timestamp": "2026-12-20 22:12:19",
+ "agent_model": "openai/gpt-oss-120b"
+}

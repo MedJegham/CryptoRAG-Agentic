@@ -1,0 +1,36 @@
+{
+ "question_id": "C3",
+ "labels": {
+  "agentic_full": "A",
+  "classic": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 0,
+   "relevance": 2,
+   "hallucinations": [
+    "Rebond du BTC et de l’ETH le 19 décembre selon CoinGabbar – source non vérifiable, probablement inventé.",
+    "Flux d’ETF spot Bitcoin : sixième journée consécutive de sorties nettes, totalisant ~1,15 milliard USD depuis le 10 décembre 2026 – chiffres et détail non corroborés.",
+    "IRS Notice 2027‑4 sur la fiscalité du staking – notice inexistante à la date indiquée.",
+    "Accord du DOJ de 964 M USD avec Block – aucune source confirmée.",
+    "Binance suspendant les transferts KuCoin Global sous sanctions de l’UE – information non attestée.",
+    "Avis du staff de la SEC sur les pools de prêt on‑chain – détail non trouvé dans les sources.",
+    "Contexte de marché baissier : Bitcoin tombé sous 42 000 USD début décembre et prévisions jusqu’à mi‑janvier 2027 – données non sourcées."
+   ],
+   "comment": "Le prix de clôture est correct, mais la plupart des éléments d'actualité sont inventés ou non sourcés, entraînant une foi très faible."
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 2,
+   "relevance": 0,
+   "hallucinations": [],
+   "comment": "Refus injustifié alors que l'information de référence est disponible."
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "question_id": "S2",
+ "labels": {
+  "agentic_full": "A",
+  "classic": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 0,
+   "relevance": 0,
+   "hallucinations": [
+    "Affirme que l'information n'est pas disponible dans le corpus alors qu'elle l'est (prix de clôture le 15/09/2022 et le 15/10/2022)."
+   ],
+   "comment": ""
+  }
+ }
+}

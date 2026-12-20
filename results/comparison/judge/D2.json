@@ -1,0 +1,41 @@
+{
+ "question_id": "D2",
+ "labels": {
+  "agentic_full": "A",
+  "agentic_docs": "B",
+  "classic": "C"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "agentic_docs": {
+   "label": "B",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "la difficulté est ajustée de façon à ce que le travail moyen requis soit exponentiel en fonction du nombre de bits nuls demandés",
+    "le coût exponentiel du PoW rend économiquement prohibée la modification de l’historique"
+   ],
+   "comment": ""
+  },
+  "classic": {
+   "label": "C",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  }
+ }
+}

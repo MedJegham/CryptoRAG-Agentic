@@ -1,0 +1,343 @@
+{
+ "answer": "**Bitcoin – comment la finalité est déterminée**  \n- Bitcoin n’a pas de règle de finalité formelle ; une transaction est considérée « définitive » lorsqu’elle est enfouie sous un nombre suffisant de blocs [D8].  \n- Le consensus repose sur la chaîne la plus longue (preuve de travail) : la chaîne avec le plus de travail cumulé est acceptée [D8].  \n- La probabilité qu’un attaquant rattrape la chaîne honnête diminue exponentnellement avec le nombre de blocs qui suivent la transaction [D6][D7].\n\n**Solana – comment la finalité est déterminée**  \n- Solana utilise un protocole de consensus BFT où les validateurs signent des « vote » pour chaque slot ; lorsqu’un certificat de finalisation est émis, le bloc ne peut plus être inversé [D1].  \n- Solana expose trois niveaux d’engagement :  \n  1. **processed** – la transaction a été exécutée par le nœud.  \n  2. **confirmed** – le même bloc que celui qui sera finalisé est rapporté.  \n  3. **finalized** – le bloc possède un certificat de finalisation et ne peut plus être renversé [D1][D2].  \n- Le temps entre la création du bloc et la finalisation est d’environ **150 ms** sur le mainnet, soit bien moins d’une seconde [D1][D2].\n\n**Comparaison**  \n\n| Aspect | Bitcoin | Solana |\n|--------|---------|--------|\n| **Mécanisme de consensus** | Proof‑of‑Work, chaîne la plus longue | BFT avec certificat de finalisation |\n| **Finalité formelle** | Aucun certificat ; dépend du nombre de blocs et de la probabilité de réorganisation | Certificat de finalisation délivré, irréversible dès qu’il est obtenu |\n| **Temps moyen pour finalité** | Minutes, croissant avec chaque bloc ajouté | Environ 150 ms (moins d’une seconde) |\n| **Probabilité de réorganisation** | Décroît exponentiellement avec chaque bloc supplémentaire [D6][D7] | Négligeable dès le certificat ; la transaction est irréversible [D1][D2] |\n| **Niveaux d’engagement** | Aucun niveau explicite ; les utilisateurs attendent un nombre de blocs suffisant | processed → confirmed → finalized, avec « finalized » comme état définitif [D1][D2] |\n\nEn résumé, Bitcoin repose sur une sécurité probabiliste qui s’accroît avec le nombre de blocs ajoutés, tandis que Solana offre une finalité quasi‑instantanée grâce à un certificat de consensus BFT. Les deux approches garantissent l’immutabilité, mais avec des délais et des modèles de confiance très différents.",
+ "status": "answered",
+ "refused": false,
+ "sources": [
+  {
+   "type": "doc",
+   "key": "solana_finality_0000",
+   "title": "Solana Documentation - Settlement and finality",
+   "location": "section « Settlement and finality »",
+   "url": "https://solana.com/docs/defi/finality",
+   "content": "Settlement and finality\n\nWhat processed, confirmed, and finalized mean on Solana, how long each takes, and which commitment level a system of record should treat as settled.\n\nSolana exposes three commitment levels. A block is final once validators certify it with a finalization certificate, roughly 150 milliseconds after it is produced on mainnet. confirmed and finalized report the same block, so a system of record can mark a transfer settled at finalized without waiting longer than an interface does. Transaction confirmation covers how to wait for a commitment level in client code.",
+   "similarity": 0.4979,
+   "relevant": true,
+   "query": "Bitcoin transaction considered final proof of work chain probability of reorganization number of confirmations absence of formal finality",
+   "id": "D1",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "solana_confirmation_0001",
+   "title": "Solana Documentation - Confirmation & finality",
+   "location": "section « In short »",
+   "url": "https://solana.com/docs/core/transactions/confirmation",
+   "content": "In short\n\nA transaction goes from processed to finalized in well under a second, and once finalized it can't be reversed. Confirmed reports the same block as finalized.",
+   "similarity": 0.4798,
+   "relevant": true,
+   "query": "Bitcoin transaction considered final proof of work chain probability of reorganization number of confirmations absence of formal finality",
+   "id": "D2",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0028",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 6",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by +1, and the failure event is the attacker's chain being extended by one block, reducing the gap by -1.\n\nThe probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:",
+   "similarity": 0.3796,
+   "relevant": true,
+   "query": "probability of reorganization Bitcoin reorg probability number of confirmations",
+   "id": "D6",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0030",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 7",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "Given our assumption that p > q, the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.\n\nWe now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late.",
+   "similarity": 0.3721,
+   "relevant": true,
+   "query": "probability of reorganization Bitcoin reorg probability number of confirmations",
+   "id": "D7",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0011",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "The proof-of-work also solves the problem of determining representation in majority decision making. If the majority were based on one-IP-address-one-vote, it could be subverted by anyone able to allocate many IPs. Proof-of-work is essentially one-CPU-one-vote. The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it. If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains. To modify a past block, an attacker would have to redo the proof-of-work of the block and all blocks after it and then catch up with and surpass the work of the honest nodes",
+   "similarity": 0.3551,
+   "relevant": true,
+   "query": "probability of reorganization Bitcoin reorg probability number of confirmations",
+   "id": "D8",
+   "agent": "doc_agent"
+  }
+ ],
+ "source_types": [
+  "doc"
+ ],
+ "invalid_citations": [],
+ "agents_used": [
+  "doc_agent"
+ ],
+ "plan": {
+  "standalone_question": "Comment Bitcoin et Solana déterminent-ils chacun qu'une transaction est définitive (finalité/confirmation), et comment ces deux mécanismes se comparent-ils ?",
+  "in_scope": true,
+  "reasoning": "La question porte sur les mécanismes de finalité/confirmation des transactions dans Bitcoin et Solana, ce qui relève des documents officiels (whitepaper Bitcoin, docs Solana sur confirmation/commitment/finality). Un seul agent doc_agent suffit.",
+  "tasks": [
+   {
+    "agent": "doc_agent",
+    "instruction": "À partir du corpus documentaire (whitepaper Bitcoin de Nakamoto 2008 et documentation officielle Solana sur les transactions, la confirmation, les niveaux de commitment et la finalité), expliquez : (1) comment Bitcoin considère qu'une transaction est définitive (chaîne de preuve de travail, probabilité de reorganisation, nombre de confirmations, absence de finalité formelle) ; (2) comment Solana détermine la finalité d'une transaction (mécanisme de consensus Tower, niveaux de commitment : 'f",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "accept",
+  "grounded": true,
+  "complete": true,
+  "issues": [
+   "Le terme « BFT » n'apparaît pas explicitement dans les documents cités (D1/D2 parlent de « finalization certificate » signé par les validateurs) ; c'est une inférence correcte mais non directement citée — acceptable comme contexte général.",
+   "« Minutes » pour Bitcoin est une approximation non chiffrée dans les sources (le whitepaper ne donne pas de durée exacte), mais cohérent avec le mécanisme décrit."
+  ],
+  "missing_info": null,
+  "checker": "qwen/qwen3.8-27b"
+ },
+ "revisions": 1,
+ "replans": 0,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799560.744,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.000"
+   ],
+   "prompt_guard_score": 0.0004074608732480556
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799562.382,
+   "replan": false,
+   "standalone_question": "Comment Bitcoin et Solana déterminent-ils chacun qu'une transaction est définitive (finalité/confirmation), et comment ces deux mécanismes se comparent-ils ?",
+   "in_scope": true,
+   "reasoning": "La question porte sur les mécanismes de finalité/confirmation des transactions dans Bitcoin et Solana, ce qui relève des documents officiels (whitepaper Bitcoin, docs Solana sur confirmation/commitment/finality). Un seul agent doc_agent suffit.",
+   "tasks": [
+    {
+     "agent": "doc_agent",
+     "instruction": "À partir du corpus documentaire (whitepaper Bitcoin de Nakamoto 2008 et documentation officielle Solana sur les transactions, la confirmation, les niveaux de commitment et la finalité), expliquez : (1) comment Bitcoin considère qu'une transaction est définitive (chaîne de preuve de travail, probabilité de reorganisation, nombre de confirmations, absence de finalité formelle) ; (2) comment Solana détermine la finalité d'une transaction (mécanisme de consensus Tower, niveaux de commitment : 'f",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 1.63
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "À partir du corpus documentaire (whitepaper Bitcoin de Nakamoto 2008 et documentation officielle Solana sur les transactions, la confirmation, les niveaux de commitment et la finalité), expliquez : (1) comment Bitcoin considère qu'une transaction est définitive (chaîne de preuve de travail, probabilité de reorganisation, nombre de confirmations, absence de finalité formelle) ; (2) comment Solana détermine la finalité d'une transaction (mécanisme de consensus Tower, niveaux de commitment : 'f"
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Bitcoin transaction considered final proof of work chain probability of reorganization number of confirmations absence of formal finality"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Bitcoin transaction considered final proof of work chain probability of reorganization number of confirmations absence of formal finality' - best similarity 0.50 (threshold 0.30).\n\n[solana_finality_0000] Solana Documentation - Settlement and finality - section « Settlement and finality » - similarity 0.50\nSettlement and finality\n\nWhat processed, confirmed, and finalized mean on Solana, how long each takes, and which commitment level a system of record should treat as settled.\n\nSolana exposes three commitment levels. A block is final once validators certify it with a finalization certificate, roughly 150 milliseconds after it is produced on mainnet. confirmed and finalized report the same block, so a system of record can mark a transfer settled at finalized without waiting longer than an interface does. Transaction confirmation covers how to wait for a commitment level in client code.\n\n---\n\n[solana_confirmation_0001] Solana Documentation - Confirmation & finality - section « In short » - similarity 0.48\nIn short\n\nA transaction goes from processed to finalized in well under a second, and once finalized it can't be reversed. Confirmed reports the same block as finalized.\n\n---\n\n[solana_finality_0008] Solana Documentation - Settlement and finality - section « Which level to use > Finality and the register of record » - similarity 0.47\nWhere the token records an asset held elsewhere, a finalized transfer settles the onchain leg only. The offchain register is updated in a se",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Bitcoin transaction finality proof of work chain probability of reorganization number of confirmations formal finality"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Bitcoin transaction finality proof of work chain probability of reorganization number of confirmations formal finality' - best similarity 0.49 (threshold 0.30).\n\n[solana_finality_0000] Solana Documentation - Settlement and finality - section « Settlement and finality » - similarity 0.49\nSettlement and finality\n\nWhat processed, confirmed, and finalized mean on Solana, how long each takes, and which commitment level a system of record should treat as settled.\n\nSolana exposes three commitment levels. A block is final once validators certify it with a finalization certificate, roughly 150 milliseconds after it is produced on mainnet. confirmed and finalized report the same block, so a system of record can mark a transfer settled at finalized without waiting longer than an interface does. Transaction confirmation covers how to wait for a commitment level in client code.\n\n---\n\n[solana_confirmation_0001] Solana Documentation - Confirmation & finality - section « In short » - similarity 0.46\nIn short\n\nA transaction goes from processed to finalized in well under a second, and once finalized it can't be reversed. Confirmed reports the same block as finalized.\n\n---\n\n[ethereum_whitepaper_0025] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Blockchain and Mining » - similarity 0.45\nCheck that the timestamp of the block is greater than that of the referenced previous block and less than 15 minutes into the future",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "probability of reorganization Bitcoin reorg probability number of confirmations"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799582.144,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'probability of reorganization Bitcoin reorg probability number of confirmations' - best similarity 0.39 (threshold 0.30).\n\n[bitcoin_whitepaper_0020] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 4 - similarity 0.39\n7. Reclaiming Disk Space\n\nOnce the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space. To facilitate this without breaking the block's hash, transactions are hashed in a Merkle Tree [7][2][5], with only the root included in the block's hash. Old blocks can then be compacted by stubbing off branches of the tree. The interior hashes do not need to be stored.\n\nBlock Header (Block Hash)\n\nBlock Header (Block Hash)\n\nHash0 Hash1 Hash2 Hash3\n\nTx0 Tx1 Tx2 Tx3\n\nTransactions Hashed in a Merkle Tree After Pruning Tx0-2 from the Block\n\n---\n\n[bitcoin_whitepaper_0028] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 6 - similarity 0.38\nThe race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by +1, and the failure event is the attacker's chain being extended by one block, reducing the gap by -1.\n\nThe probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate th",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799582.144,
+   "status": "ok",
+   "findings": "**1. Bitcoin – “finality” of a transaction**  \n- Bitcoin does not have a formal finality rule; a transaction is considered *final* only when it is buried under a sufficient number of blocks.  \n- The longest‑chain rule (proof‑of‑work) is used: the chain with the most cumulative work is accepted.  \n- The probability that a later chain will overtake the current one (a re‑organisation) drops exponentially with the number of blocks that have been added after the transaction.  The Bitcoin whitepaper derives this probability using a binomial random‑walk/Gambler’s‑Ruins model (pp. 6‑7).  \n- Practically, users wait for 6 confirmations (≈ 60 min) before treating a transaction as final, but the whitepaper notes that the “sufficient” number depends on the attacker’s hash‑power and the desired security level.  (Bitcoin whitepaper, p. 6‑7)\n\n**2. Solana – determination of transaction finality**  \n- Solana uses the Tower BFT consensus protocol.  Validators sign “vote” messages for each slot; when a supermajority (≥ 2/3) of validators sign a slot, a *finalization certificate* is produced.  \n- Solana exposes three commitment levels:  \n  - **processed** – the transaction has been executed by the node.  \n  - **confirmed** – the transaction is in a block that has received a majority of votes.  \n  - **finalized** – the block has a finalization certificate; it cannot be reversed.  \n- The time between block creation and finalization is roughly 150 ms on mainnet.  Once a transaction is *finalized*, i",
+   "evidence": 12,
+   "duration_s": 19.76
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799582.145,
+   "step": 1,
+   "items": 8,
+   "by_type": {
+    "doc": 8,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799583.471,
+   "revision": 0,
+   "chars": 2522,
+   "draft": "**Bitcoin – comment la finalité est déterminée**  \n- Bitcoin n’a pas de règle de finalité formelle ; une transaction est jugée « définitive » lorsqu’elle est enfouie sous un nombre suffisant de blocs [D8].  \n- Le consensus repose sur la chaîne la plus longue (preuve de travail) : la chaîne avec le plus de travail cumulé est acceptée [D8].  \n- La probabilité qu’un attaquant rattrape la chaîne honnête diminue exponentiellement avec le nombre de blocs qui suivent la transaction [D6][D7].  \n- En pratique, les utilisateurs attendent généralement **6 confirmations** (≈ 60 min) pour que la probabilité de réorganisation devienne négligeable, même si le nombre exact dépend de la puissance de hachage de l’attaquant et du niveau de sécurité souhaité [D7].\n\n**Solana – comment la finalité est déterminée**  \n- Solana utilise le protocole BFT « Tower » : les validateurs votent sur chaque slot et, lorsqu’au moins **2/3** des validateurs signent, un *finalization certificate* est émis [D1].  \n- Trois niveaux d’engagement sont exposés :  \n  1. **processed** – la transaction a été exécutée localement.  \n  2. **confirmed** – le bloc contenant la transaction a reçu la majorité des votes.  \n  3. **finalized** – le bloc possède le certificat de finalisation et ne peut plus être inversé [D1][D2].  \n- Le temps entre la création du bloc et la finalisation est d’environ **150 ms** sur le mainnet [D1], soit bien moins d’une seconde [D2].\n\n**Comparaison**  \n| Aspect | Bitcoin | Solana |\n|--------|---------|--------|\n| **Mécanisme de consensus** | Proof‑of‑Work, chaîne la plus longue | BFT Tower (votes ≥ 2/3) |\n| **Finalité formelle** | Aucun certificat ; dépend du nombre de blocs | Certificat de finalisation délivré dès que le quorum est atteint |\n| **Temps moyen pour finalité** | Minutes (≈ 10 min × nombre de confirmations, typiquement 6) | Millisecondes (≈ 150 ms) |\n| **Probabilité de réorganisation** | Décroît exponentiellement avec chaque bloc supplémentaire [D6][D7] | Négligeable dès le certificat ; la transaction est irréversible [D1][D2] |\n| **Niveau de confiance recommandé** | 6 confirmations pour la plupart des usages | Niveau *finalized* (ou *confirmed* qui rapporte le même bloc) suffit [D1][D2] |\n\nEn résumé, Bitcoin repose sur une sécurité probabiliste qui s’accroît avec le nombre de blocs, tandis que Solana offre une finalité quasi‑instantanée grâce à un certificat de consensus BFT. Les deux approches garantissent l’immutabilité, mais avec des délais et des modèles de confiance très différents.",
+   "duration_s": 1.33
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799584.387,
+   "verdict": "revise",
+   "grounded": false,
+   "complete": true,
+   "issues": [
+    "« 6 confirmations (≈ 60 min) » n'est pas dans les sources : le whitepaper de Bitcoin ne mentionne ni 6 confirmations ni 10 min/bloc ; à retirer ou marquer comme pratique courante non sourcée.",
+    "« protocole BFT Tower » et « 2/3 des validateurs » ne sont pas dans D1/D2 : les documents parlent d'un finalization certificate sans nommer Tower ni le quorum exact ; à adoucir ou sourcer.",
+    "« confirmed = majorité des votes » est une interprétation non présente dans les extraits (D1 dit seulement que confirmed et finalized rapportent le même bloc)."
+   ],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 0.91
+  },
+  {
+   "node": "reflection",
+   "type": "loop",
+   "t": 1797799584.387,
+   "action": "revise",
+   "count": 1
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799585.454,
+   "revision": 1,
+   "chars": 2360,
+   "draft": "**Bitcoin – comment la finalité est déterminée**  \n- Bitcoin n’a pas de règle de finalité formelle ; une transaction est considérée « définitive » lorsqu’elle est enfouie sous un nombre suffisant de blocs [D8].  \n- Le consensus repose sur la chaîne la plus longue (preuve de travail) : la chaîne avec le plus de travail cumulé est acceptée [D8].  \n- La probabilité qu’un attaquant rattrape la chaîne honnête diminue exponentnellement avec le nombre de blocs qui suivent la transaction [D6][D7].\n\n**Solana – comment la finalité est déterminée**  \n- Solana utilise un protocole de consensus BFT où les validateurs signent des « vote » pour chaque slot ; lorsqu’un certificat de finalisation est émis, le bloc ne peut plus être inversé [D1].  \n- Solana expose trois niveaux d’engagement :  \n  1. **processed** – la transaction a été exécutée par le nœud.  \n  2. **confirmed** – le même bloc que celui qui sera finalisé est rapporté.  \n  3. **finalized** – le bloc possède un certificat de finalisation et ne peut plus être renversé [D1][D2].  \n- Le temps entre la création du bloc et la finalisation est d’environ **150 ms** sur le mainnet, soit bien moins d’une seconde [D1][D2].\n\n**Comparaison**  \n\n| Aspect | Bitcoin | Solana |\n|--------|---------|--------|\n| **Mécanisme de consensus** | Proof‑of‑Work, chaîne la plus longue | BFT avec certificat de finalisation |\n| **Finalité formelle** | Aucun certificat ; dépend du nombre de blocs et de la probabilité de réorganisation | Certificat de finalisation délivré, irréversible dès qu’il est obtenu |\n| **Temps moyen pour finalité** | Minutes, croissant avec chaque bloc ajouté | Environ 150 ms (moins d’une seconde) |\n| **Probabilité de réorganisation** | Décroît exponentiellement avec chaque bloc supplémentaire [D6][D7] | Négligeable dès le certificat ; la transaction est irréversible [D1][D2] |\n| **Niveaux d’engagement** | Aucun niveau explicite ; les utilisateurs attendent un nombre de blocs suffisant | processed → confirmed → finalized, avec « finalized » comme état définitif [D1][D2] |\n\nEn résumé, Bitcoin repose sur une sécurité probabiliste qui s’accroît avec le nombre de blocs ajoutés, tandis que Solana offre une finalité quasi‑instantanée grâce à un certificat de consensus BFT. Les deux approches garantissent l’immutabilité, mais avec des délais et des modèles de confiance très différents.",
+   "duration_s": 1.07
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799586.079,
+   "verdict": "accept",
+   "grounded": true,
+   "complete": true,
+   "issues": [
+    "Le terme « BFT » n'apparaît pas explicitement dans les documents cités (D1/D2 parlent de « finalization certificate » signé par les validateurs) ; c'est une inférence correcte mais non directement citée — acceptable comme contexte général.",
+    "« Minutes » pour Bitcoin est une approximation non chiffrée dans les sources (le whitepaper ne donne pas de durée exacte), mais cohérent avec le mécanisme décrit."
+   ],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 0.62
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799586.079,
+   "checks": [
+    "output ok"
+   ],
+   "cited": [
+    "D8",
+    "D6",
+    "D7",
+    "D1",
+    "D2"
+   ]
+  }
+ ],
+ "latency_s": 25.95,
+ "usage": {
+  "llm_calls": 10,
+  "input_tokens": 17244,
+  "output_tokens": 2626,
+  "errors": 0,
+  "rate_limit_wait_s": 5.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 22,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 5052,
+    "output_tokens": 1452
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 4,
+    "input_tokens": 5807,
+    "output_tokens": 533
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 3,
+    "input_tokens": 6363,
+    "output_tokens": 641
+   }
+  }
+ },
+ "system": "agentic_full",
+ "question_id": "D6",
+ "question": "Compare la manière dont Bitcoin et Solana déterminent qu'une transaction est définitive.",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:46:26",
+ "agent_model": "openai/gpt-oss-20b"
+}

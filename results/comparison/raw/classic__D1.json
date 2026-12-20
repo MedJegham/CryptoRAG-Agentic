@@ -1,0 +1,56 @@
+{
+ "answer": "Bitcoin cherche à résoudre l’absence d’un mécanisme permettant d’effectuer des paiements électroniques sans recourir à une partie de confiance.  \nEn effet, le texte indique que « no mechanism exists to make payments over a communications channel without a trusted party » et que, sans cela, les marchands doivent se méfier, accepter une certaine fraude et supporter des coûts liés à l’incertitude du paiement [Source 4].  \nBitcoin propose ainsi une monnaie numérique qui n’a ni valeur intrinsèque ni émetteur centralisé, éliminant le besoin d’un tiers de confiance [Source 2].  \nCette approche repose sur la technologie de la blockchain comme outil de consensus distribué, permettant de valider les transactions de façon décentralisée [Source 2].  \nEn supprimant l’intermédiaire de confiance, Bitcoin vise à réduire les fraudes, les coûts de vérification et les incertitudes liées aux paiements en ligne.  \n\nSources : Source 4 (p. 1), Source 2 (section « A Next‑Generation Smart Contract and Decentralized Application Platform »).",
+ "status": "answered",
+ "refused": false,
+ "refusal_reason": null,
+ "sources": [
+  {
+   "number": 2,
+   "document": "Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform",
+   "location": "section « A Next-Generation Smart Contract and Decentralized Application Platform »",
+   "url": "https://ethereum.org/en/whitepaper/"
+  },
+  {
+   "number": 4,
+   "document": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 1",
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  }
+ ],
+ "invalid_citations": [],
+ "source_types": [
+  "doc"
+ ],
+ "agents_used": [],
+ "best_similarity": 0.4766,
+ "latency_s": 3.24,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 988,
+  "output_tokens": 594,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 988,
+    "output_tokens": 594
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "D1",
+ "question": "Quel problème Bitcoin cherche-t-il à résoudre ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:39:19",
+ "agent_model": null
+}

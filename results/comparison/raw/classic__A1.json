@@ -1,0 +1,46 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas.  \nLe corpus ne contient aucune donnée sur la volatilité annualisée ni le drawdown maximal du Bitcoin (BTC) ou du Solana (SOL) pour l'année 2025, ni aucune comparaison entre ces deux actifs.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.3138,
+ "latency_s": 1.04,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 964,
+  "output_tokens": 321,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 964,
+    "output_tokens": 321
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "A1",
+ "question": "Compare la volatilité annualisée et le drawdown maximal du BTC et du SOL en 2025.",
+ "category": "analyst",
+ "ground_truth": {
+  "numbers": [
+   41.72,
+   -32.02,
+   86.05,
+   -59.77
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 4,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:47:07",
+ "agent_model": null
+}

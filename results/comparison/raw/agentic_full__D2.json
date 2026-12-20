@@ -1,0 +1,291 @@
+{
+ "answer": "**Rôle du Proof‑of‑Work (PoW) dans la whitepaper Bitcoin (Nakamoto, 2008)**  \n\n- **Mécanisme** : le PoW consiste à faire varier un *nonce* jusqu’à obtenir un hash SHA‑256 du bloc qui commence par un nombre donné de bits nuls — c’est la « preuve de travail » [D1].  \n- **Serveur d’horodatage distribué** : le PoW permet de créer un serveur d’horodatage décentralisé en chaînant les blocs ; chaque bloc porte la preuve que le travail a été effectué avant d’être ajouté à la chaîne [D1].  \n- **Immutabilité** : une fois le travail CPU fourni, le bloc ne peut plus être modifié sans refaire le PoW, et toute modification nécessiterait de refaire le travail pour tous les blocs suivants, ce qui rend la chaîne pratiquement immuable [D2].  \n- **Solution du double‑dépense** : la chaîne la plus longue, construite grâce au PoW, constitue une preuve que les transactions ont été validées par la plus grande puissance de calcul disponible, empêchant ainsi les doubles dépenses [D3].  \n\nEn résumé, le PoW est le mécanisme central qui assure l’horodatage, l’intégrité et la sécurité du registre Bitcoin.",
+ "status": "answered",
+ "refused": false,
+ "sources": [
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0009",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "4. Proof-of-Work\n\nTo implement a distributed timestamp server on a peer-to-peer basis, we will need to use a proof-of-work system similar to Adam Back's Hashcash [6], rather than newspaper or Usenet posts. The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits. The average work required is exponential in the number of zero bits required and can be verified by executing a single hash.",
+   "similarity": 0.5491,
+   "relevant": true,
+   "query": "Bitcoin whitepaper Proof of Work search hash threshold double spend chain construction reward mining security",
+   "id": "D1",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0010",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 3",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "For our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits. Once the CPU effort has been expended to make it satisfy the proof-of-work, the block cannot be changed without redoing the work. As later blocks are chained after it, the work to change the block would include redoing all the blocks after it.",
+   "similarity": 0.5375,
+   "relevant": true,
+   "query": "Bitcoin whitepaper Proof of Work search hash threshold double spend chain construction reward mining security",
+   "id": "D2",
+   "agent": "doc_agent"
+  },
+  {
+   "type": "doc",
+   "key": "bitcoin_whitepaper_0000",
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "location": "p. 1",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "content": "Bitcoin: A Peer-to-Peer Electronic Cash System\n\nAbstract. A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power",
+   "similarity": 0.5362,
+   "relevant": true,
+   "query": "Bitcoin whitepaper Proof of Work search hash threshold double spend chain construction reward mining security",
+   "id": "D3",
+   "agent": "doc_agent"
+  }
+ ],
+ "source_types": [
+  "doc"
+ ],
+ "invalid_citations": [],
+ "agents_used": [
+  "doc_agent"
+ ],
+ "plan": {
+  "standalone_question": "Quel est le rôle du Proof of Work (preuve de travail) dans le protocole Bitcoin, selon la whitepaper de Nakamoto ?",
+  "in_scope": true,
+  "reasoning": "Question conceptuelle sur le fonctionnement de Bitcoin, à répondre à partir de la whitepaper de Nakamoto présente dans le corpus documentaire. Un seul agent doc_agent suffit.",
+  "tasks": [
+   {
+    "agent": "doc_agent",
+    "instruction": "Dans la whitepaper Bitcoin de Nakamoto (2008), explique le rôle du Proof of Work (preuve de travail) : comment il fonctionne (recherche d'un hash sous un seuil), pourquoi il est nécessaire (résolution du problème de double dépense, construction de la chaîne de blocs, dissuasion des attaques par coût énergétique), et son lien avec la récompense de minage et la sécurité du réseau. Cite les sections pertinentes de la whitepaper. Réponds en français.",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "accept",
+  "grounded": true,
+  "complete": true,
+  "issues": [],
+  "missing_info": null,
+  "checker": "qwen/qwen3.8-27b"
+ },
+ "revisions": 1,
+ "replans": 0,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799191.278,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.000"
+   ],
+   "prompt_guard_score": 0.00034955822047777474
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799208.522,
+   "replan": false,
+   "standalone_question": "Quel est le rôle du Proof of Work (preuve de travail) dans le protocole Bitcoin, selon la whitepaper de Nakamoto ?",
+   "in_scope": true,
+   "reasoning": "Question conceptuelle sur le fonctionnement de Bitcoin, à répondre à partir de la whitepaper de Nakamoto présente dans le corpus documentaire. Un seul agent doc_agent suffit.",
+   "tasks": [
+    {
+     "agent": "doc_agent",
+     "instruction": "Dans la whitepaper Bitcoin de Nakamoto (2008), explique le rôle du Proof of Work (preuve de travail) : comment il fonctionne (recherche d'un hash sous un seuil), pourquoi il est nécessaire (résolution du problème de double dépense, construction de la chaîne de blocs, dissuasion des attaques par coût énergétique), et son lien avec la récompense de minage et la sécurité du réseau. Cite les sections pertinentes de la whitepaper. Réponds en français.",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 17.24
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799210.276,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "Dans la whitepaper Bitcoin de Nakamoto (2008), explique le rôle du Proof of Work (preuve de travail) : comment il fonctionne (recherche d'un hash sous un seuil), pourquoi il est nécessaire (résolution du problème de double dépense, construction de la chaîne de blocs, dissuasion des attaques par coût énergétique), et son lien avec la récompense de minage et la sécurité du réseau. Cite les sections pertinentes de la whitepaper. Réponds en français."
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799210.276,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Bitcoin whitepaper Proof of Work search hash threshold double spend chain construction reward mining security"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799210.276,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Bitcoin whitepaper Proof of Work search hash threshold double spend chain construction reward mining security' - best similarity 0.55 (threshold 0.30).\n\n[bitcoin_whitepaper_0009] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 3 - similarity 0.55\n4. Proof-of-Work\n\nTo implement a distributed timestamp server on a peer-to-peer basis, we will need to use a proof-of-work system similar to Adam Back's Hashcash [6], rather than newspaper or Usenet posts. The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits. The average work required is exponential in the number of zero bits required and can be verified by executing a single hash.\n\n---\n\n[bitcoin_whitepaper_0010] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 3 - similarity 0.54\nFor our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits. Once the CPU effort has been expended to make it satisfy the proof-of-work, the block cannot be changed without redoing the work. As later blocks are chained after it, the work to change the block would include redoing all the blocks after it.\n\n---\n\n[bitcoin_whitepaper_0000] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 1 - similarity 0.54\nBitcoin: A Peer-to-Peer Electronic Cash System\n\nAbstract. A purely peer-to-peer version of electronic cash would allow online payments to be sent directly f",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799210.276,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Proof of Work section Bitcoin whitepaper double spend chain security reward mining"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799210.276,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Proof of Work section Bitcoin whitepaper double spend chain security reward mining' - best similarity 0.53 (threshold 0.30).\n\n[bitcoin_whitepaper_0000] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 1 - similarity 0.53\nBitcoin: A Peer-to-Peer Electronic Cash System\n\nAbstract. A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power\n\n---\n\n[bitcoin_whitepaper_0010] Bitcoin: A Peer-to-Peer Electronic Cash System - p. 3 - similarity 0.51\nFor our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits. Once the CPU effort has been expended to make it satisfy the proof-of-work, the block cannot be changed without redoing the work. As later blocks are chained after it, the work to change the block would include redoi",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799210.276,
+   "status": "ok",
+   "findings": "**Rôle du Proof‑of‑Work (PoW) dans la whitepaper Bitcoin (Nakamoto, 2008)**  \n\n1. **Fonctionnement**  \n   - Le PoW consiste à rechercher un nonce tel que le hash SHA‑256 du bloc commence par un nombre donné de bits nuls.  \n   - *Source :* section 4 « Proof‑of‑Work », p. 3 – “the proof‑of‑work involves scanning for a value that when hashed, such as with SHA‑256, the hash begins with a number of zero bits.”  \n\n2. **Nécessité pour la sécurité**  \n   - Le PoW empêche la modification d’un bloc sans refaire l’effort de calcul, et donc rend la chaîne de blocs immuable.  \n   - *Source :* p. 3 – “Once the CPU effort has been expended to make it satisfy the proof‑of‑work, the block cannot be changed without redoing the work. As later blocks are chained after it, the work to change the block would include redoing all the blocks after it.”  \n\n3. **Résolution du problème de double‑dépense**  \n   - La chaîne la plus longue, construite grâce au PoW, sert de preuve que les transactions ont été validées par la plus grande puissance de calcul disponible, dissuadant ainsi les doubles dépenses.  \n   - *Source :* p. 1 – “The network timestamps transactions by hashing them into an ongoing chain of hash‑based proof‑of‑work, forming a record that cannot be changed without redoing the proof‑of‑work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power.”  \n\n4. **Lien avec la récompense de minage**  \n   - Le PoW est ré",
+   "evidence": 8,
+   "duration_s": 1.75
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799210.277,
+   "step": 1,
+   "items": 4,
+   "by_type": {
+    "doc": 4,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799211.237,
+   "revision": 0,
+   "chars": 1337,
+   "draft": "**Rôle du Proof‑of‑Work (PoW) dans la whitepaper Bitcoin (Nakamoto, 2008)**  \n\n- **Mécanisme** : le mineur incrémente un *nonce* jusqu’à obtenir un hash SHA‑256 du bloc qui commence par un nombre donné de bits nuls — c’est la « preuve de travail » [D1][D2].  \n- **Immutabilité** : une fois le travail CPU fourni, le bloc ne peut plus être modifié sans refaire le PoW, et toute modification nécessiterait de refaire le travail pour tous les blocs suivants [D2].  \n- **Solution du double‑dépense** : la chaîne de blocs, construite par PoW, sert de registre horodaté que l’on ne peut altérer, la chaîne la plus longue prouvant qu’elle a été validée par la plus grande puissance de calcul disponible [D3].  \n- **Incitation** : les mineurs sont récompensés par la création de nouveaux bitcoins (block reward) et les frais de transaction, ce qui les motive à fournir le calcul requis [D1].  \n- **Sécurité du réseau** : la difficulté (nombre de bits nuls) est ajustée pour que la génération d’un bloc prenne ≈10 minutes, rendant toute attaque économiquement prohibitive car elle exigerait de refaire le PoW de tous les blocs [D1][D2].  \n\nEn résumé, le PoW est le pilier de la sécurité et de la décentralisation de Bitcoin : il crée un registre immuable, empêche le double‑dépense, rémunère les mineurs et rend les attaques coûteuses en énergie.",
+   "duration_s": 0.96
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799221.128,
+   "verdict": "revise",
+   "grounded": false,
+   "complete": true,
+   "issues": [
+    "L'incitation par block reward et frais de transaction n'est pas dans les extraits D1-D3 (D4 est Ethereum) : à retirer ou marquer comme hors extraits.",
+    "La difficulté ajustée à ~10 minutes n'est pas dans les extraits fournis : à retirer ou marquer comme hors extraits.",
+    "Le PoW sert à implémenter un serveur d'horodatage distribué (D1) : à mentionner pour ancrer le rôle.",
+    "Le reste (mécanisme nonce/SHA-256, immutabilité, chaîne la plus longue = preuve de la plus grande puissance CPU) est bien soutenu par D1-D3."
+   ],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 9.89
+  },
+  {
+   "node": "reflection",
+   "type": "loop",
+   "t": 1797799221.129,
+   "action": "revise",
+   "count": 1
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799221.852,
+   "revision": 1,
+   "chars": 1092,
+   "draft": "**Rôle du Proof‑of‑Work (PoW) dans la whitepaper Bitcoin (Nakamoto, 2008)**  \n\n- **Mécanisme** : le PoW consiste à faire varier un *nonce* jusqu’à obtenir un hash SHA‑256 du bloc qui commence par un nombre donné de bits nuls — c’est la « preuve de travail » [D1].  \n- **Serveur d’horodatage distribué** : le PoW permet de créer un serveur d’horodatage décentralisé en chaînant les blocs ; chaque bloc porte la preuve que le travail a été effectué avant d’être ajouté à la chaîne [D1].  \n- **Immutabilité** : une fois le travail CPU fourni, le bloc ne peut plus être modifié sans refaire le PoW, et toute modification nécessiterait de refaire le travail pour tous les blocs suivants, ce qui rend la chaîne pratiquement immuable [D2].  \n- **Solution du double‑dépense** : la chaîne la plus longue, construite grâce au PoW, constitue une preuve que les transactions ont été validées par la plus grande puissance de calcul disponible, empêchant ainsi les doubles dépenses [D3].  \n\nEn résumé, le PoW est le mécanisme central qui assure l’horodatage, l’intégrité et la sécurité du registre Bitcoin.",
+   "duration_s": 0.72
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799245.404,
+   "verdict": "accept",
+   "grounded": true,
+   "complete": true,
+   "issues": [],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 23.55
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799245.404,
+   "checks": [
+    "output ok"
+   ],
+   "cited": [
+    "D1",
+    "D2",
+    "D3"
+   ]
+  }
+ ],
+ "latency_s": 54.81,
+ "usage": {
+  "llm_calls": 9,
+  "input_tokens": 11349,
+  "output_tokens": 1969,
+  "errors": 0,
+  "rate_limit_wait_s": 1.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 13,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 3898,
+    "output_tokens": 711
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 3,
+    "input_tokens": 3171,
+    "output_tokens": 744
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 3,
+    "input_tokens": 4267,
+    "output_tokens": 514
+   }
+  }
+ },
+ "system": "agentic_full",
+ "question_id": "D2",
+ "question": "Quel est le rôle du Proof of Work dans Bitcoin ?",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:40:45",
+ "agent_model": "openai/gpt-oss-20b"
+}

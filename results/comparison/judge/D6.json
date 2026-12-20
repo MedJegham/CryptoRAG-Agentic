@@ -1,0 +1,43 @@
+{
+ "question_id": "D6",
+ "labels": {
+  "agentic_docs": "A",
+  "agentic_full": "B",
+  "classic": "C"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_docs": {
+   "label": "A",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "Specific validator stake thresholds (≥ 80 % in one round, ≥ 60 % in two rounds) are not part of the reference and appear invented.",
+    "Statement that \"confirmed and finalized arrive together\" contradicts the defined separate levels."
+   ],
+   "comment": ""
+  },
+  "agentic_full": {
+   "label": "B",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "classic": {
+   "label": "C",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 0,
+   "relevance": 1,
+   "hallucinations": [
+    "Claim that the provided corpus contains no description of Bitcoin finality, which is false according to the reference."
+   ],
+   "comment": ""
+  }
+ }
+}

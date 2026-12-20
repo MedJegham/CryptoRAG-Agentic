@@ -1,0 +1,48 @@
+{
+ "question_id": "D4",
+ "labels": {
+  "classic": "A",
+  "agentic_docs": "B",
+  "agentic_full": "C"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "classic": {
+   "label": "A",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [
+    "Affirme que le bloc \"confirmé\" et le bloc \"finalisé\" sont identiques, ce qui n’est pas confirmé par les faits de référence."
+   ],
+   "comment": ""
+  },
+  "agentic_docs": {
+   "label": "B",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "Indique que le niveau \"confirmed\" est identique à \"finalized\" (information non étayée).",
+    "Donne des pourcentages précis (≥80 % du stake ou 60 % sur deux tours) pour la finalité, qui ne figurent pas dans les faits de référence.",
+    "Présente des délais typiques et des seuils de vote qui ne sont pas fournis par les faits de référence."
+   ],
+   "comment": ""
+  },
+  "agentic_full": {
+   "label": "C",
+   "correctness": 1,
+   "completeness": 2,
+   "faithfulness": 1,
+   "relevance": 2,
+   "hallucinations": [
+    "Mentionne les mécanismes Turbine et Tower BFT sans support dans les faits de référence.",
+    "Affirme que le niveau \"confirmed\" rapporte le même bloc que \"finalized\", ce qui contredit les faits de référence.",
+    "Fournit des pourcentages (> 20 % du stake) et des seuils de vote qui ne sont pas mentionnés dans les faits de référence."
+   ],
+   "comment": ""
+  }
+ }
+}

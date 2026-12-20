@@ -1,0 +1,355 @@
+{
+ "answer": "**Mécanisme d’exécution d’un smart‑contract déclenché par une transaction (white‑paper Ethereum 2014)**  \n\n1. **Structure de la transaction** – Une transaction signée contient :  \n   * `to` : adresse du destinataire,  \n   * `value` : montant d’Ether à transférer,  \n   * `data` : champ optionnel de charge utile,  \n   * `gasLimit` et `gasPrice` : budget et frais d’exécution [​D3]。  \n\n2. **Transaction → EOA** – Si le champ `to` pointe vers un compte externe (EOA), qui ne possède aucun code, la transaction ne fait qu’ajuster les soldes ; aucun code n’est exécuté [​D6]。  \n\n3. **Transaction → Contrat** – Si `to` désigne une adresse de compte de contrat, l’EVM charge le bytecode stocké dans ce compte et lance son exécution. Le champ `data` est transmis au contrat comme *calldata* que le code peut lire via des opcodes tels que `CALLDATALOAD` [​D3][​D7]。  \n\n4. **Création de contrat** – L’opcode `CREATE` permet de créer un nouveau contrat ; son exécution est similaire à un `CALL`, la sortie de l’exécution devenant le code du contrat nouvellement créé [​D4]。  \n\n5. **Fonction de transition d’état** – La *state‑transition function* vérifie la validité de la transaction, consomme le gas, met à jour les soldes et, lorsqu’un contrat est concerné, déclenche l’exécution du code du contrat [​D1][​D4]。  \n\n6. **Exécution dans l’EVM** – Le bytecode du contrat s’exécute dans la machine virtuelle Ethereum (EVM), qui dispose d’une pile, d’une mémoire extensible et d’un stockage persistant. Le code peut accéder aux champs du message (`sender`, `value`, `data`) ainsi qu’aux données du bloc, et il peut retourner un tableau d’octets ou provoquer un revert qui annule les modifications d’état [​D2][​D8]。  \n\nEn résumé, une transaction adressée à un compte de contrat (ou contenant l’opcode `CREATE`) transmet son `data` comme calldata, la fonction de transition d’état invoque l’EVM, et l’EVM exécute le bytecode du contrat, mettant à jour l’état global de la blockchain.",
+ "status": "answered",
+ "refused": false,
+ "sources": [],
+ "source_types": [],
+ "invalid_citations": [],
+ "agents_used": [
+  "doc_agent"
+ ],
+ "plan": {
+  "standalone_question": "Comment une transaction Ethereum peut-elle déclencher l'exécution d'un smart contract, selon la whitepaper Ethereum ?",
+  "in_scope": true,
+  "reasoning": "La question porte sur le fonctionnement du protocole Ethereum (transactions, comptes, exécution de code EVM), qui est couvert par la whitepaper Ethereum dans le corpus documentaire. Seul le doc_agent est disponible et suffisant.",
+  "tasks": [
+   {
+    "agent": "doc_agent",
+    "instruction": "À partir de la whitepaper Ethereum (2014), expliquez le mécanisme par lequel une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y inclus",
+    "step": 1
+   },
+   {
+    "agent": "doc_agent",
+    "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '",
+    "step": 1
+   },
+   {
+    "agent": "doc_agent",
+    "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "accept",
+  "grounded": true,
+  "complete": true,
+  "issues": [],
+  "missing_info": null,
+  "checker": "qwen/qwen3.8-27b"
+ },
+ "revisions": 1,
+ "replans": 0,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799247.704,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.001"
+   ],
+   "prompt_guard_score": 0.0005212830728851259
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799249.267,
+   "replan": false,
+   "standalone_question": "Comment une transaction Ethereum peut-elle déclencher l'exécution d'un smart contract, selon la whitepaper Ethereum ?",
+   "in_scope": true,
+   "reasoning": "La question porte sur le fonctionnement du protocole Ethereum (transactions, comptes, exécution de code EVM), qui est couvert par la whitepaper Ethereum dans le corpus documentaire. Seul le doc_agent est disponible et suffisant.",
+   "tasks": [
+    {
+     "agent": "doc_agent",
+     "instruction": "À partir de la whitepaper Ethereum (2014), expliquez le mécanisme par lequel une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y inclus",
+     "step": 1
+    },
+    {
+     "agent": "doc_agent",
+     "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '",
+     "step": 1
+    },
+    {
+     "agent": "doc_agent",
+     "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 1.56
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799250.526,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "À partir de la whitepaper Ethereum (2014), expliquez le mécanisme par lequel une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y inclus"
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799250.526,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Ethereum whitepaper transaction to contract data payload state transition EVM execution"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799250.526,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Ethereum whitepaper transaction to contract data payload state transition EVM execution' - best similarity 0.53 (threshold 0.30).\n\n[ethereum_whitepaper_0016] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Ethereum State Transition Function » - similarity 0.53\nFor example, suppose that the contract's code is:\n\nif !self.storage[calldataload(0)]: self.storage[calldataload(0)] = calldataload(32)\n\nNote that in reality the contract code is written in the low-level EVM code; this example is written in Serpent, one of our high-level languages, for clarity, and can be compiled down to EVM code. Suppose that the contract's storage starts off empty, and a transaction is sent with 10 ether value, 2000 gas, 0.001 ether gasprice, and 64 bytes of data, with bytes 0-31 representing the number 2 and bytes 32-63 representing the string CHARLIEfn3. The process for the state transition function in this case is as follows:\n\nCheck that the transaction is valid and well formed.\n\n---\n\n[ethereum_whitepaper_0021] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Code Execution » - similarity 0.50\nThe stack, a last-in-first-out container to which values can be pushed and popped\n\nMemory, an infinitely expandable byte array\n\nThe contract's long-term storage, a key/value store. Unlike stack and memory, which reset after computation ends, storage persists for the ",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799250.526,
+   "status": "ok",
+   "findings": "**Ethereum white‑paper (2014) – transaction → smart‑contract execution**\n\n| Aspect | Key facts (source) |\n|--------|--------------------|\n| **Transaction types** | A transaction has a *to* field. If *to* is an externally owned account (EOA) the transaction only transfers Ether; if *to* points to a contract address the transaction is a *CALL* to that contract. A transaction with no *to* field (or *to* = 0x0) is a *CREATE* transaction that deploys a new contract. (Section “Messages and Transactions”, p. ??) |\n| **Data field** | The optional *data* field carries the *calldata* – the payload that the called contract’s code reads via opcodes such as `CALLDATALOAD`. It is the input to the contract’s logic. (Section “Messages and Transactions”, p. ??) |\n| **State‑transition function** | The global state (accounts, balances, storage, code) is updated by the *state‑transition function*. For a CALL, the function: 1) verifies the transaction, 2) transfers value, 3) executes the callee’s code with the supplied gas, 4) updates storage and balance changes, and 5) returns the result or reverts on failure. (Section “Ethereum State Transition Function”, p. ??) |\n| **EVM execution** | The contract’s bytecode is run by the Ethereum Virtual Machine (EVM). The EVM has a stack, memory, and persistent storage. It can read the caller, value, and calldata, and it can return a byte array. Execution stops when gas runs out or the code ends; on failure the state changes are reverted. (Section “Code Exec",
+   "evidence": 4,
+   "duration_s": 1.26
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799250.611,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '"
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799250.611,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Ethereum whitepaper transaction to external account EOA to contract data payload state transition EVM execution"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799250.611,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Ethereum whitepaper transaction to external account EOA to contract data payload state transition EVM execution' - best similarity 0.43 (threshold 0.30).\n\n[ethereum_whitepaper_0008] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Messages and Transactions » - similarity 0.43\nMessages and Transactions\n\nThe term \"transaction\" is used in Ethereum to refer to the signed data package that stores a message to be sent from an externally owned account. Transactions contain:\n\nThe recipient of the message\n\nA signature identifying the sender\n\nThe amount of ether to transfer from the sender to the recipient\n\nAn optional data field\n\nA STARTGAS value, representing the maximum number of computational steps the transaction execution is allowed to take\n\nA GASPRICE value, representing the fee the sender pays per computational step\n\n---\n\n[ethereum_whitepaper_0016] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Ethereum State Transition Function » - similarity 0.40\nFor example, suppose that the contract's code is:\n\nif !self.storage[calldataload(0)]: self.storage[calldataload(0)] = calldataload(32)\n\nNote that in reality the contract code is written in the low-level EVM code; this example is written in Serpent, one of our high-level languages, for clarity, and can be compiled down to EVM code. Suppose that the contract's storage starts off empty, and a ",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799250.611,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Ethereum whitepaper data field payload calldata transaction to contract execution EVM state transition"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799250.611,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Ethereum whitepaper data field payload calldata transaction to contract execution EVM state transition' - best similarity 0.54 (threshold 0.30).\n\n[ethereum_whitepaper_0016] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Ethereum State Transition Function » - similarity 0.54\nFor example, suppose that the contract's code is:\n\nif !self.storage[calldataload(0)]: self.storage[calldataload(0)] = calldataload(32)\n\nNote that in reality the contract code is written in the low-level EVM code; this example is written in Serpent, one of our high-level languages, for clarity, and can be compiled down to EVM code. Suppose that the contract's storage starts off empty, and a transaction is sent with 10 ether value, 2000 gas, 0.001 ether gasprice, and 64 bytes of data, with bytes 0-31 representing the number 2 and bytes 32-63 representing the string CHARLIEfn3. The process for the state transition function in this case is as follows:\n\nCheck that the transaction is valid and well formed.\n\n---\n\n[ethereum_whitepaper_0009] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Messages and Transactions » - similarity 0.53\nA GASPRICE value, representing the fee the sender pays per computational step\n\nThe first three are standard fields expected in any cryptocurrency. The data field has no function by default, but the virtual machine has an opcode using which a",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799250.611,
+   "status": "ok",
+   "findings": "**How a transaction triggers smart‑contract execution (Ethereum 2014 whitepaper)**  \n\n1. **Transaction structure** – A signed transaction contains:  \n   * `to` (20‑byte address) – the recipient account.  \n   * `value` – amount of Ether to transfer.  \n   * `data` – optional payload (calldata).  \n   * `gasLimit` and `gasPrice` – execution budget and fee.  \n   (Source: *Ethereum Whitepaper*, “Messages and Transactions” section)  \n\n2. **EOA → EOA** – If `to` is an externally owned account (EOA) that has no code, the transaction only updates balances; no code runs.  \n\n3. **EOA → Contract** – If `to` points to a contract account, the EVM loads that account’s bytecode and begins execution. The `data` field is passed to the contract as calldata; the contract can read it via opcodes such as `CALLDATALOAD`.  \n\n4. **Contract creation** – A transaction with `to` = `null` (or omitted) creates a new contract. The transaction’s `data` contains the contract’s bytecode; the EVM stores it at a new address and runs it once to initialise state.  \n\n5. **State transition** – The *state transition function* (section “Ethereum State Transition Function”) validates the transaction, deducts gas, updates balances, and, if a contract is involved, executes its code. The function returns the new state root.  \n\n6. **EVM execution** – The EVM runs the contract’s bytecode in a stack‑based virtual machine. It has access to:  \n   * stack, memory, and persistent storage.  \n   * message fields (`sender`, `value`",
+   "evidence": 8,
+   "duration_s": 1.34
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799262.781,
+   "agent": "doc_agent",
+   "step": 1,
+   "instruction": "À partir de la whitepaper Ethereum (2014), expliquez comment une transaction Ethereum déclenche l'exécution d'un smart contract : distinguez les transactions vers un compte externe (EOA) et celles vers un compte de contrat (avec champ 'to' pointant vers un contrat, ou transaction de création de contrat sans destinataire), le rôle du champ 'data' (payload/calldata), la transition d'état (state transition) et l'exécution du code par la machine virtuelle Ethereum (EVM), y compris la notion de '"
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799262.781,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Ethereum whitepaper transaction to external account EOA to contract data payload state transition EVM execution"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799262.781,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Ethereum whitepaper transaction to external account EOA to contract data payload state transition EVM execution' - best similarity 0.43 (threshold 0.30).\n\n[ethereum_whitepaper_0008] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Messages and Transactions » - similarity 0.43\nMessages and Transactions\n\nThe term \"transaction\" is used in Ethereum to refer to the signed data package that stores a message to be sent from an externally owned account. Transactions contain:\n\nThe recipient of the message\n\nA signature identifying the sender\n\nThe amount of ether to transfer from the sender to the recipient\n\nAn optional data field\n\nA STARTGAS value, representing the maximum number of computational steps the transaction execution is allowed to take\n\nA GASPRICE value, representing the fee the sender pays per computational step\n\n---\n\n[ethereum_whitepaper_0016] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Ethereum State Transition Function » - similarity 0.40\nFor example, suppose that the contract's code is:\n\nif !self.storage[calldataload(0)]: self.storage[calldataload(0)] = calldataload(32)\n\nNote that in reality the contract code is written in the low-level EVM code; this example is written in Serpent, one of our high-level languages, for clarity, and can be compiled down to EVM code. Suppose that the contract's storage starts off empty, and a ",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "action",
+   "t": 1797799262.781,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "input": {
+    "query": "Ethereum whitepaper data field payload calldata transaction to contract execution EVM state transition"
+   }
+  },
+  {
+   "node": "doc_agent",
+   "type": "observation",
+   "t": 1797799262.781,
+   "agent": "doc_agent",
+   "tool": "search_documents",
+   "output": "Query: 'Ethereum whitepaper data field payload calldata transaction to contract execution EVM state transition' - best similarity 0.54 (threshold 0.30).\n\n[ethereum_whitepaper_0016] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Ethereum State Transition Function » - similarity 0.54\nFor example, suppose that the contract's code is:\n\nif !self.storage[calldataload(0)]: self.storage[calldataload(0)] = calldataload(32)\n\nNote that in reality the contract code is written in the low-level EVM code; this example is written in Serpent, one of our high-level languages, for clarity, and can be compiled down to EVM code. Suppose that the contract's storage starts off empty, and a transaction is sent with 10 ether value, 2000 gas, 0.001 ether gasprice, and 64 bytes of data, with bytes 0-31 representing the number 2 and bytes 32-63 representing the string CHARLIEfn3. The process for the state transition function in this case is as follows:\n\nCheck that the transaction is valid and well formed.\n\n---\n\n[ethereum_whitepaper_0009] Ethereum Whitepaper - A Next-Generation Smart Contract and Decentralized Application Platform - section « Ethereum > Messages and Transactions » - similarity 0.53\nA GASPRICE value, representing the fee the sender pays per computational step\n\nThe first three are standard fields expected in any cryptocurrency. The data field has no function by default, but the virtual machine has an opcode using which a",
+   "items": 4
+  },
+  {
+   "node": "doc_agent",
+   "type": "result",
+   "t": 1797799262.781,
+   "status": "ok",
+   "findings": "**How a transaction triggers smart‑contract execution (Ethereum 2014 whitepaper)**  \n\n1. **Transaction structure** – A signed transaction contains:  \n   * `to` (20‑byte address) – the recipient account.  \n   * `value` – amount of Ether to transfer.  \n   * `data` – optional payload (calldata).  \n   * `gasLimit` and `gasPrice` – cost limits.  \n   (Whitepaper, *Messages and Transactions*).  \n\n2. **EOA → EOA** – If `to` points to an externally owned account (EOA) that has no code, the transaction only updates balances; no code is executed.  \n\n3. **EOA → Contract** – If `to` points to a contract account, the EVM loads that account’s bytecode and begins execution. The `data` field is passed to the contract as calldata; the contract can read it with opcodes such as `CALLDATALOAD`. (Whitepaper, *Messages and Transactions*).  \n\n4. **Contract creation** – A transaction with `to` omitted (or `0x0`) creates a new contract. The transaction’s `data` contains the contract’s creation bytecode; the EVM executes it, and the resulting runtime code is stored at the new contract address. (Whitepaper, *Messages and Transactions*).  \n\n5. **State transition** – The *Ethereum State Transition Function* validates the transaction, deducts gas, updates balances, and, if a contract is involved, runs the contract code. The state transition produces a new global state (accounts, storage, etc.). (Whitepaper, *Ethereum State Transition Function*).  \n\n6. **EVM execution** – The EVM runs the contract’s bytecod",
+   "evidence": 8,
+   "duration_s": 13.51
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799262.782,
+   "step": 1,
+   "items": 8,
+   "by_type": {
+    "doc": 8,
+    "sql": 0,
+    "web": 0,
+    "analysis": 0
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799265.976,
+   "revision": 0,
+   "chars": 2000,
+   "draft": "**Mécanisme d’exécution d’un smart‑contract déclenché par une transaction (white‑paper Ethereum 2014)**  \n\n1. **Structure de la transaction** – Une transaction signée contient : `to` (adresse du destinataire), `value` (Ether transféré), `data` (payload optionnel), `gasLimit` et `gasPrice` (budget et frais) [​D3]。  \n\n2. **Transaction → EOA** – Si le champ `to` pointe vers un compte externe (EOA) qui ne possède aucun code, la transaction ne fait qu’ajuster les soldes ; aucun code n’est exécuté [​D6]。  \n\n3. **Transaction → Contrat** – Si `to` désigne une adresse de compte de contrat, l’EVM charge le bytecode stocké dans ce compte et lance son exécution. Le champ `data` devient le *calldata* que le contrat lit via des opcodes comme `CALLDATALOAD` [​D3][​D7]。  \n\n4. **Création de contrat** – Une transaction sans champ `to` (ou `to = 0x0`) est une transaction **CREATE** : le `data` contient le bytecode de création, l’EVM l’exécute une fois et le résultat est enregistré comme code du nouveau contrat [​D4]。  \n\n5. **Fonction de transition d’état** – La *state‑transition function* vérifie la validité de la transaction, consomme le gas, met à jour les soldes et, lorsqu’un contrat est concerné, déclenche l’exécution du code. Elle produit le nouveau *state root* qui reflète les changements de comptes, de stockage et de code [​D1][​D4]。  \n\n6. **Exécution dans l’EVM** – Le code du contrat s’exécute dans la machine virtuelle Ethereum (EVM), qui possède : une pile (stack), une mémoire extensible et un stockage persistant. Le code peut accéder aux champs du message (`sender`, `value`, `data`) et aux données du bloc, puis retourner un tableau d’octets ou provoquer un revert qui annule les modifications d’état [​D2][​D8]。  \n\nEn résumé, une transaction vers un compte de contrat (ou une transaction CREATE) transmet son `data` comme calldata, déclenche la fonction de transition d’état qui invoque l’EVM, et l’EVM exécute le bytecode du contrat, mettant à jour l’état global de la blockchain.",
+   "duration_s": 3.19
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799269.04,
+   "verdict": "revise",
+   "grounded": false,
+   "complete": true,
+   "issues": [
+    "Point 2 : l'affirmation « si `to` pointe vers un EOA, aucun code n'est exécuté » est inexacte et non étayée : une transaction émane d'un EOA et est destinée à un contrat ; D6 ne décrit pas ce cas.",
+    "Point 4 : « transaction sans champ `to` (ou `to = 0x0`) » n'est pas mentionnée dans D4, qui ne décrit que l'opcode CREATE (appel inter-contrats), pas une transaction de création.",
+    "Point 5 : « produit le nouveau state root » n'est pas explicitement cité dans D1/D4 (D1 ne détaille que la vérification de validité)."
+   ],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 3.06
+  },
+  {
+   "node": "reflection",
+   "type": "loop",
+   "t": 1797799269.04,
+   "action": "revise",
+   "count": 1
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799301.386,
+   "revision": 1,
+   "chars": 1969,
+   "draft": "**Mécanisme d’exécution d’un smart‑contract déclenché par une transaction (white‑paper Ethereum 2014)**  \n\n1. **Structure de la transaction** – Une transaction signée contient :  \n   * `to` : adresse du destinataire,  \n   * `value` : montant d’Ether à transférer,  \n   * `data` : champ optionnel de charge utile,  \n   * `gasLimit` et `gasPrice` : budget et frais d’exécution [​D3]。  \n\n2. **Transaction → EOA** – Si le champ `to` pointe vers un compte externe (EOA), qui ne possède aucun code, la transaction ne fait qu’ajuster les soldes ; aucun code n’est exécuté [​D6]。  \n\n3. **Transaction → Contrat** – Si `to` désigne une adresse de compte de contrat, l’EVM charge le bytecode stocké dans ce compte et lance son exécution. Le champ `data` est transmis au contrat comme *calldata* que le code peut lire via des opcodes tels que `CALLDATALOAD` [​D3][​D7]。  \n\n4. **Création de contrat** – L’opcode `CREATE` permet de créer un nouveau contrat ; son exécution est similaire à un `CALL`, la sortie de l’exécution devenant le code du contrat nouvellement créé [​D4]。  \n\n5. **Fonction de transition d’état** – La *state‑transition function* vérifie la validité de la transaction, consomme le gas, met à jour les soldes et, lorsqu’un contrat est concerné, déclenche l’exécution du code du contrat [​D1][​D4]。  \n\n6. **Exécution dans l’EVM** – Le bytecode du contrat s’exécute dans la machine virtuelle Ethereum (EVM), qui dispose d’une pile, d’une mémoire extensible et d’un stockage persistant. Le code peut accéder aux champs du message (`sender`, `value`, `data`) ainsi qu’aux données du bloc, et il peut retourner un tableau d’octets ou provoquer un revert qui annule les modifications d’état [​D2][​D8]。  \n\nEn résumé, une transaction adressée à un compte de contrat (ou contenant l’opcode `CREATE`) transmet son `data` comme calldata, la fonction de transition d’état invoque l’EVM, et l’EVM exécute le bytecode du contrat, mettant à jour l’état global de la blockchain.",
+   "duration_s": 32.34
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799301.923,
+   "verdict": "accept",
+   "grounded": true,
+   "complete": true,
+   "issues": [],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 0.54
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799301.924,
+   "checks": [
+    "output ok"
+   ],
+   "cited": []
+  }
+ ],
+ "latency_s": 54.86,
+ "usage": {
+  "llm_calls": 14,
+  "input_tokens": 23056,
+  "output_tokens": 3797,
+  "errors": 0,
+  "rate_limit_wait_s": 2.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 26,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 7657,
+    "output_tokens": 1314
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 8,
+    "input_tokens": 9018,
+    "output_tokens": 1690
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 3,
+    "input_tokens": 6355,
+    "output_tokens": 793
+   }
+  }
+ },
+ "system": "agentic_docs",
+ "question_id": "D3",
+ "question": "Expliquez comment une transaction Ethereum peut déclencher l'exécution d'un smart contract.",
+ "category": "documents",
+ "ground_truth": {
+  "numbers": [],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 0,
+  "accuracy": null
+ },
+ "timestamp": "2026-12-20 21:41:41",
+ "agent_model": "openai/gpt-oss-20b"
+}

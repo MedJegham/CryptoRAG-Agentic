@@ -1,0 +1,5 @@
+# Optional tools used to produce the deliverables (not needed to run the app)
+-r requirements.txt
+python-docx==1.2.0    # scripts/build_report_docx.py (report DOCX)
+pywin32               # DOCX -> PDF export through Microsoft Word (Windows only)
+playwright==1.66.0    # UI screenshots (uses the installed Microsoft Edge)

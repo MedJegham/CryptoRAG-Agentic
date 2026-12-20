@@ -1,0 +1,47 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "threshold",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.2845,
+ "latency_s": 0.61,
+ "usage": {
+  "llm_calls": 1,
+  "input_tokens": 143,
+  "output_tokens": 34,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 1,
+    "input_tokens": 143,
+    "output_tokens": 34
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "S2",
+ "question": "Quel était le prix de clôture de l'ETH le jour de The Merge, et 30 jours plus tard ?",
+ "category": "sql",
+ "ground_truth": {
+  "numbers": [
+   1472.75,
+   1274.92
+  ],
+  "dates": [
+   "2022-09-15",
+   "2022-10-15"
+  ]
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 4,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:46:42",
+ "agent_model": null
+}

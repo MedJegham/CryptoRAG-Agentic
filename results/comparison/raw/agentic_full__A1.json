@@ -1,0 +1,243 @@
+{
+ "answer": "**Bitcoin (BTC) – 2025**  \n- Volatilité annualisée : **41,72 %** [A1]  \n- Drawdown maximal : **‑32,02 %** [A1]  \n\n**Solana (SOL) – 2025**  \n- Volatilité annualisée : **86,05 %** [A2]  \n- Drawdown maximal : **‑59,77 %** [A2]  \n\n**Comparaison**  \n- La volatilité de SOL est plus du double de celle du BTC (86,05 % vs 41,72 %), indiquant des fluctuations de prix beaucoup plus importantes pour SOL durant 2025.  \n- Le drawdown maximal de SOL (‑59,77 %) est également nettement supérieur à celui du BTC (‑32,02 %), montrant que SOL a subi des pertes de valeur bien plus importantes au cours de la même période.  \n\nEn résumé, SOL a été à la fois plus volatile et plus sujet à des baisses de prix importantes que le Bitcoin en 2025.",
+ "status": "answered",
+ "refused": false,
+ "sources": [
+  {
+   "type": "analysis",
+   "key": "stats:BTC:2025-01-01:2025-12-31",
+   "title": "Statistiques BTC 2025-01-01 → 2025-12-31",
+   "content": "{\"symbol\": \"BTC\", \"period\": \"2025-01-01 -> 2025-12-31\", \"days\": 365, \"first_close_usd\": 94591.79, \"last_close_usd\": 87648.22, \"total_return_pct\": -7.34, \"min_close_usd\": 76322.42, \"min_close_date\": \"2025-04-08\", \"max_close_usd\": 124658.54, \"max_close_date\": \"2025-10-06\", \"mean_close_usd\": 101635.6728, \"annualized_volatility_pct\": 41.72, \"max_drawdown_pct\": -32.02, \"avg_daily_volume_usd\": 2102195955.0}",
+   "id": "A1",
+   "agent": "analyst_agent"
+  },
+  {
+   "type": "analysis",
+   "key": "stats:SOL:2025-01-01:2025-12-31",
+   "title": "Statistiques SOL 2025-01-01 → 2025-12-31",
+   "content": "{\"symbol\": \"SOL\", \"period\": \"2025-01-01 -> 2025-12-31\", \"days\": 365, \"first_close_usd\": 194.28, \"last_close_usd\": 124.65, \"total_return_pct\": -35.84, \"min_close_usd\": 105.4, \"min_close_date\": \"2025-04-08\", \"max_close_usd\": 261.97, \"max_close_date\": \"2025-01-18\", \"mean_close_usd\": 169.8584, \"annualized_volatility_pct\": 86.05, \"max_drawdown_pct\": -59.77, \"avg_daily_volume_usd\": 708410760.0}",
+   "id": "A2",
+   "agent": "analyst_agent"
+  }
+ ],
+ "source_types": [
+  "analysis"
+ ],
+ "invalid_citations": [],
+ "agents_used": [
+  "analyst_agent"
+ ],
+ "plan": {
+  "standalone_question": "Quelle est la volatilité annualisée et le drawdown maximal du Bitcoin (BTC) et du Solana (SOL) sur l'année 2025 (du 2025-01-01 au 2025-12-31), et comment ces deux métriques se comparent-elles entre les deux actifs ?",
+  "in_scope": true,
+  "reasoning": "La question demande des indicateurs financiers (volatilité annualisée, max drawdown) calculés sur les prix quotidiens de BTC et SOL en 2025. C'est exactement le rôle de l'analyst_agent, qui lit lui-même la base de données daily_prices. Une seule tâche suffit.",
+  "tasks": [
+   {
+    "agent": "analyst_agent",
+    "instruction": "À partir de la table daily_prices (colonnes date, close, pour les symboles BTC et SOL), calculez pour CHAQUE actif (BTC et SOL) sur la période du 2025-01-01 au 2025-12-31 inclus : (1) la volatilité annualisée des rendements quotidiens (écart-type des rendements log ou simples journaliers, annualisée par multiplication par sqrt(252)), et (2) le drawdown maximal (max drawdown) sur la courbe de prix de clôture sur cette période, exprimé en pourcentage. Fournissez les deux métriques pour BTC et,",
+    "step": 1
+   }
+  ],
+  "direct_answer": null
+ },
+ "critique": {
+  "verdict": "accept",
+  "grounded": true,
+  "complete": true,
+  "issues": [],
+  "missing_info": null,
+  "checker": "qwen/qwen3.8-27b"
+ },
+ "revisions": 0,
+ "replans": 0,
+ "trace": [
+  {
+   "node": "input_guard",
+   "type": "guardrail",
+   "t": 1797799628.435,
+   "allowed": true,
+   "reason": null,
+   "checks": [
+    "length ok",
+    "no secret",
+    "no injection rule",
+    "no write request",
+    "prompt guard 0.000"
+   ],
+   "prompt_guard_score": 0.00039025660953484476
+  },
+  {
+   "node": "orchestrator",
+   "type": "decision",
+   "t": 1797799631.526,
+   "replan": false,
+   "standalone_question": "Quelle est la volatilité annualisée et le drawdown maximal du Bitcoin (BTC) et du Solana (SOL) sur l'année 2025 (du 2025-01-01 au 2025-12-31), et comment ces deux métriques se comparent-elles entre les deux actifs ?",
+   "in_scope": true,
+   "reasoning": "La question demande des indicateurs financiers (volatilité annualisée, max drawdown) calculés sur les prix quotidiens de BTC et SOL en 2025. C'est exactement le rôle de l'analyst_agent, qui lit lui-même la base de données daily_prices. Une seule tâche suffit.",
+   "tasks": [
+    {
+     "agent": "analyst_agent",
+     "instruction": "À partir de la table daily_prices (colonnes date, close, pour les symboles BTC et SOL), calculez pour CHAQUE actif (BTC et SOL) sur la période du 2025-01-01 au 2025-12-31 inclus : (1) la volatilité annualisée des rendements quotidiens (écart-type des rendements log ou simples journaliers, annualisée par multiplication par sqrt(252)), et (2) le drawdown maximal (max drawdown) sur la courbe de prix de clôture sur cette période, exprimé en pourcentage. Fournissez les deux métriques pour BTC et,",
+     "step": 1
+    }
+   ],
+   "direct_answer": null,
+   "duration_s": 3.09
+  },
+  {
+   "node": "agent_worker",
+   "type": "delegation",
+   "t": 1797799644.923,
+   "agent": "analyst_agent",
+   "step": 1,
+   "instruction": "À partir de la table daily_prices (colonnes date, close, pour les symboles BTC et SOL), calculez pour CHAQUE actif (BTC et SOL) sur la période du 2025-01-01 au 2025-12-31 inclus : (1) la volatilité annualisée des rendements quotidiens (écart-type des rendements log ou simples journaliers, annualisée par multiplication par sqrt(252)), et (2) le drawdown maximal (max drawdown) sur la courbe de prix de clôture sur cette période, exprimé en pourcentage. Fournissez les deux métriques pour BTC et,"
+  },
+  {
+   "node": "analyst_agent",
+   "type": "action",
+   "t": 1797799644.923,
+   "agent": "analyst_agent",
+   "tool": "price_statistics",
+   "input": {
+    "end_date": "2025-12-31",
+    "start_date": "2025-01-01",
+    "symbol": "BTC"
+   }
+  },
+  {
+   "node": "analyst_agent",
+   "type": "observation",
+   "t": 1797799644.923,
+   "agent": "analyst_agent",
+   "tool": "price_statistics",
+   "output": "{\"symbol\": \"BTC\", \"period\": \"2025-01-01 -> 2025-12-31\", \"days\": 365, \"first_close_usd\": 94591.79, \"last_close_usd\": 87648.22, \"total_return_pct\": -7.34, \"min_close_usd\": 76322.42, \"min_close_date\": \"2025-04-08\", \"max_close_usd\": 124658.54, \"max_close_date\": \"2025-10-06\", \"mean_close_usd\": 101635.6728, \"annualized_volatility_pct\": 41.72, \"max_drawdown_pct\": -32.02, \"avg_daily_volume_usd\": 2102195955.0}",
+   "items": 1
+  },
+  {
+   "node": "analyst_agent",
+   "type": "action",
+   "t": 1797799644.923,
+   "agent": "analyst_agent",
+   "tool": "price_statistics",
+   "input": {
+    "end_date": "2025-12-31",
+    "start_date": "2025-01-01",
+    "symbol": "SOL"
+   }
+  },
+  {
+   "node": "analyst_agent",
+   "type": "observation",
+   "t": 1797799644.923,
+   "agent": "analyst_agent",
+   "tool": "price_statistics",
+   "output": "{\"symbol\": \"SOL\", \"period\": \"2025-01-01 -> 2025-12-31\", \"days\": 365, \"first_close_usd\": 194.28, \"last_close_usd\": 124.65, \"total_return_pct\": -35.84, \"min_close_usd\": 105.4, \"min_close_date\": \"2025-04-08\", \"max_close_usd\": 261.97, \"max_close_date\": \"2025-01-18\", \"mean_close_usd\": 169.8584, \"annualized_volatility_pct\": 86.05, \"max_drawdown_pct\": -59.77, \"avg_daily_volume_usd\": 708410760.0}",
+   "items": 1
+  },
+  {
+   "node": "analyst_agent",
+   "type": "result",
+   "t": 1797799644.923,
+   "status": "ok",
+   "findings": "**BTC (2025‑01‑01 → 2025‑12‑31)**  \n- Annualized volatility of daily returns: **41.72 %** (price_statistics result).  \n- Maximum drawdown on the closing‑price curve: **‑32.02 %** (price_statistics result).  \n\n**SOL (2025‑01‑01 → 2025‑12‑31)**  \n- Annualized volatility of daily returns: **86.05 %** (price_statistics result).  \n- Maximum drawdown on the closing‑price curve: **‑59.77 %** (price_statistics result).  \n\nThese figures come directly from the `price_statistics` tool outputs for each symbol over the specified period.",
+   "evidence": 2,
+   "duration_s": 13.4
+  },
+  {
+   "node": "collect",
+   "type": "evidence",
+   "t": 1797799644.924,
+   "step": 1,
+   "items": 2,
+   "by_type": {
+    "doc": 0,
+    "sql": 0,
+    "web": 0,
+    "analysis": 2
+   }
+  },
+  {
+   "node": "synthesizer",
+   "type": "draft",
+   "t": 1797799645.476,
+   "revision": 0,
+   "chars": 726,
+   "draft": "**Bitcoin (BTC) – 2025**  \n- Volatilité annualisée : **41,72 %** [A1]  \n- Drawdown maximal : **‑32,02 %** [A1]  \n\n**Solana (SOL) – 2025**  \n- Volatilité annualisée : **86,05 %** [A2]  \n- Drawdown maximal : **‑59,77 %** [A2]  \n\n**Comparaison**  \n- La volatilité de SOL est plus du double de celle du BTC (86,05 % vs 41,72 %), indiquant des fluctuations de prix beaucoup plus importantes pour SOL durant 2025.  \n- Le drawdown maximal de SOL (‑59,77 %) est également nettement supérieur à celui du BTC (‑32,02 %), montrant que SOL a subi des pertes de valeur bien plus importantes au cours de la même période.  \n\nEn résumé, SOL a été à la fois plus volatile et plus sujet à des baisses de prix importantes que le Bitcoin en 2025.",
+   "duration_s": 0.55
+  },
+  {
+   "node": "reflection",
+   "type": "critique",
+   "t": 1797799645.936,
+   "verdict": "accept",
+   "grounded": true,
+   "complete": true,
+   "issues": [],
+   "missing_info": null,
+   "checker": "qwen/qwen3.8-27b",
+   "duration_s": 0.46
+  },
+  {
+   "node": "output_guard",
+   "type": "guardrail",
+   "t": 1797799645.937,
+   "checks": [
+    "output ok"
+   ],
+   "cited": [
+    "A1",
+    "A2"
+   ]
+  }
+ ],
+ "latency_s": 18.09,
+ "usage": {
+  "llm_calls": 7,
+  "input_tokens": 6719,
+  "output_tokens": 964,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "meta-llama/llama-prompt-guard-2-86m": {
+    "calls": 1,
+    "input_tokens": 21,
+    "output_tokens": 0
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 1,
+    "input_tokens": 1157,
+    "output_tokens": 267
+   },
+   "openai/gpt-oss-20b": {
+    "calls": 3,
+    "input_tokens": 2754,
+    "output_tokens": 267
+   },
+   "qwen/qwen3.8-27b": {
+    "calls": 2,
+    "input_tokens": 2787,
+    "output_tokens": 430
+   }
+  }
+ },
+ "system": "agentic_full",
+ "question_id": "A1",
+ "question": "Compare la volatilité annualisée et le drawdown maximal du BTC et du SOL en 2025.",
+ "category": "analyst",
+ "ground_truth": {
+  "numbers": [
+   41.72,
+   -32.02,
+   86.05,
+   -59.77
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 4,
+  "total": 4,
+  "accuracy": 1.0
+ },
+ "timestamp": "2026-12-20 21:47:25",
+ "agent_model": "openai/gpt-oss-20b"
+}

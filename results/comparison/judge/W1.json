@@ -1,0 +1,28 @@
+{
+ "question_id": "W1",
+ "labels": {
+  "classic": "A",
+  "agentic_full": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "classic": {
+   "label": "A",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 2,
+   "relevance": 1,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "agentic_full": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 2,
+   "relevance": 1,
+   "hallucinations": [],
+   "comment": ""
+  }
+ }
+}

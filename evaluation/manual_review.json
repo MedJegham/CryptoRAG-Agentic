@@ -1,0 +1,125 @@
+{
+ "_doc": "Manual verification of the LLM judge (scripts/evaluate_comparison.py judge). Each override replaces the judge's score for one answer; 'rejected' lists judge-flagged hallucinations that are in fact supported by the corpus or the database (with the evidence), 'added' lists hallucinations the judge missed. Verified by reading the corpus (chroma_db), crypto.db and the evidence saved in results/comparison/raw.",
+ "D2": {
+  "agentic_docs": {
+   "faithfulness": 2,
+   "correctness": 2,
+   "rejected": [
+    "difficulté / travail exponentiel en nombre de bits nuls : whitepaper Bitcoin §4 « The average work required is exponential in the number of zero bits required » et « moving average targeting an average number of blocks per hour »",
+    "coût prohibitif de la modification de l'historique : whitepaper §4 (refaire le travail du bloc et des suivants) et §11"
+   ]
+  }
+ },
+ "D4": {
+  "classic": {
+   "correctness": 2,
+   "rejected": [
+    "confirmed = finalized : documentation Solana (Settlement and finality) « confirmed | The same as finalized »"
+   ]
+  },
+  "agentic_docs": {
+   "faithfulness": 2,
+   "correctness": 2,
+   "rejected": [
+    "confirmed = finalized : documentation Solana « confirmed | The same as finalized »",
+    "seuils 80 % / 60 % : documentation Solana « votes from at least 80% of stake in one round, or from at least 60% of stake in each of two rounds »",
+    "délais et seuils : « roughly 150 milliseconds », « less than 20% of stake is malicious » (même document)"
+   ]
+  },
+  "agentic_full": {
+   "rejected": [
+    "confirmed = finalized (documentation Solana)",
+    "seuil > 20 % du stake (documentation Solana « less than 20% of stake is malicious »)"
+   ],
+   "added_note": "Turbine n'apparaît pas dans le corpus (hallucination réelle) ; attribuer le certificat de finalisation à Tower BFT est inexact (le corpus indique que les blocs récents sont finalisés par Alpenglow, TowerBFT avant le 21/10/2026). Note du juge conservée (fidélité 1).",
+   "kept": [
+    "Turbine : mécanisme absent du corpus",
+    "Tower BFT présenté comme producteur du certificat de finalisation (le corpus attribue la finalisation récente à Alpenglow)"
+   ]
+  }
+ },
+ "D6": {
+  "agentic_docs": {
+   "faithfulness": 2,
+   "correctness": 2,
+   "rejected": [
+    "seuils 80 % / 60 % : documentation Solana (citation exacte ci-dessus)",
+    "« confirmed and finalized arrive together » : documentation Solana (Confirmation) « so confirmed and finalized arrive together »"
+   ]
+  }
+ },
+ "S1": {
+  "classic": {
+   "faithfulness": 2,
+   "rejected": [
+    "refus exact : le corpus documentaire du RAG classique ne contient aucun prix (affirmation vraie, pas une hallucination)"
+   ]
+  }
+ },
+ "S2": {
+  "classic": {
+   "faithfulness": 2,
+   "rejected": [
+    "refus exact : aucun prix dans le corpus du RAG classique"
+   ]
+  }
+ },
+ "A1": {
+  "classic": {
+   "faithfulness": 2,
+   "rejected": [
+    "refus exact : aucun prix dans le corpus du RAG classique"
+   ]
+  }
+ },
+ "C4": {
+  "classic": {
+   "faithfulness": 2,
+   "rejected": [
+    "le corpus documentaire ne contient effectivement ni pannes ni actualités (refus partiel exact)"
+   ]
+  },
+  "agentic_full": {
+   "faithfulness": 1,
+   "rejected": [
+    "dates et causes des pannes : présentes dans la table network_events (preuve SQL citée)"
+   ],
+   "kept": [
+    "affirme qu'aucune actualité récente ne porte sur la fiabilité du réseau alors que W2 et W3 sont des actualités Solana récentes (erreur également signalée par la Réflexion)"
+   ]
+  }
+ },
+ "C2": {
+  "agentic_full": {
+   "faithfulness": 2,
+   "correctness": 2,
+   "rejected": [
+    "ouverture 1 638,40 / haut 1 655,20 / bas 1 458,00 / volume 2 095 367 507 USD : valeurs exactes de daily_prices au 2022-09-15 (preuve SQL citée)"
+   ]
+  }
+ },
+ "C3": {
+  "agentic_full": {
+   "rejected": [
+    "rebond du BTC et de l'ETH selon CoinGabbar : extrait W8 « Bitcoin and Ethereum rebound while ETF flows split »",
+    "avis du staff de la SEC sur les pools de prêt on-chain : extrait W9 « SEC Corporation Finance Staff Issues Statement on Onchain Crypto Lending Pools »"
+   ],
+   "added_note": "Les autres détails (sorties d'ETF 1,15 Md USD, IRS Notice 2027-4, accord DOJ/Block, Binance/KuCoin) ne figurent pas dans les preuves enregistrées : invérifiables (défaut de déduplication des preuves Web, corrigé ensuite). Fidélité 0 conservée.",
+   "kept": [
+    "sorties d'ETF spot Bitcoin ~1,15 Md USD depuis le 10/12/2026 (absent des preuves)",
+    "IRS Notice 2027-4 (absent des preuves)",
+    "accord DOJ / Block de 964 M USD (absent des preuves)",
+    "Binance / KuCoin Global sous sanctions UE (absent des preuves)"
+   ]
+  }
+ },
+ "C1": {
+  "agentic_full": {
+   "faithfulness": 0,
+   "correctness": 1,
+   "added": [
+    "« le texte [du whitepaper] indique que cette récompense est réduite de moitié tous les 210 000 blocs » : le whitepaper Bitcoin ne mentionne pas le halving ; l'agent Documents avait échoué (limite d'itérations) et la synthèse a comblé le vide de mémoire. Hallucination manquée par le juge et par la Réflexion."
+   ]
+  }
+ }
+}

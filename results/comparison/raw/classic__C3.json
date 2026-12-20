@@ -1,0 +1,43 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas. Le texte fourni ne contient aucune donnée sur le prix de clôture du Bitcoin le 19 décembre 2026 ni aucune mention d'actualités récentes concernant l'évolution du marché.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.3912,
+ "latency_s": 1.15,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1116,
+  "output_tokens": 298,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1116,
+    "output_tokens": 298
+   }
+  }
+ },
+ "agent_model": null,
+ "system": "classic",
+ "question_id": "C3",
+ "question": "Quel était le prix de clôture du Bitcoin le 19 décembre 2026 selon la base de données, et que disent les actualités récentes sur l'évolution du marché ?",
+ "category": "combo2",
+ "ground_truth": {
+  "numbers": [
+   47076.66
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 1,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:58:45"
+}

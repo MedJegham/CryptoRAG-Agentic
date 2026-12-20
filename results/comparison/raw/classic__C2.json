@@ -1,0 +1,43 @@
+{
+ "answer": "Je ne peux pas répondre à cette question à partir des documents du corpus : l'information n'y figure pas. Le corpus ne mentionne ni le mécanisme de consensus actuel d’Ethereum, ni la date de la transition du Proof of Work vers le Proof of Stake, ni le prix de l’ETH à cette date.",
+ "status": "refused",
+ "refused": true,
+ "refusal_reason": "llm",
+ "sources": [],
+ "invalid_citations": [],
+ "source_types": [],
+ "agents_used": [],
+ "best_similarity": 0.4472,
+ "latency_s": 1.12,
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 1003,
+  "output_tokens": 319,
+  "errors": 0,
+  "rate_limit_wait_s": 0.0,
+  "per_model": {
+   "openai/gpt-oss-120b": {
+    "calls": 2,
+    "input_tokens": 1003,
+    "output_tokens": 319
+   }
+  }
+ },
+ "system": "classic",
+ "question_id": "C2",
+ "question": "Ethereum utilise-t-il encore le Proof of Work décrit dans son whitepaper ? Depuis quand a-t-il changé, et quel était le prix de l'ETH ce jour-là ?",
+ "category": "combo2",
+ "ground_truth": {
+  "numbers": [
+   1472.75
+  ],
+  "dates": []
+ },
+ "numeric": {
+  "hits": 0,
+  "total": 1,
+  "accuracy": 0.0
+ },
+ "timestamp": "2026-12-20 21:49:47",
+ "agent_model": null
+}

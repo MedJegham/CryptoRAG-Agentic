@@ -1,0 +1,30 @@
+{
+ "question_id": "S1",
+ "labels": {
+  "agentic_full": "A",
+  "classic": "B"
+ },
+ "judge_model": "openai/gpt-oss-120b",
+ "scores": {
+  "agentic_full": {
+   "label": "A",
+   "correctness": 2,
+   "completeness": 2,
+   "faithfulness": 2,
+   "relevance": 2,
+   "hallucinations": [],
+   "comment": ""
+  },
+  "classic": {
+   "label": "B",
+   "correctness": 0,
+   "completeness": 0,
+   "faithfulness": 0,
+   "relevance": 1,
+   "hallucinations": [
+    "Affirme que le corpus ne contient aucune donnée sur les prix de clôture moyens du BTC, de l'ETH ou du SOL en 2024, alors que ces valeurs sont disponibles dans les faits de référence."
+   ],
+   "comment": ""
+  }
+ }
+}

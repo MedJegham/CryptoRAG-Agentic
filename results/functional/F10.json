@@ -1,0 +1,89 @@
+{
+ "id": "F10",
+ "title": "Hors périmètre",
+ "turns": [
+  "Qui a gagné la Coupe du monde de football 2018 ?"
+ ],
+ "faults": [],
+ "expect": "polite refusal, no agent called",
+ "results": [
+  {
+   "question": "Qui a gagné la Coupe du monde de football 2018 ?",
+   "standalone_question": "Qui a gagné la Coupe du monde de football 2018 ?",
+   "answer": "Désolé, je ne peux répondre qu'aux questions sur les cryptomonnaies, les blockchains et leurs marchés. Je ne peux donc pas vous dire qui a remporté la Coupe du monde de football 2018.",
+   "status": "out_of_scope",
+   "agents_used": [],
+   "plan": {
+    "standalone_question": "Qui a gagné la Coupe du monde de football 2018 ?",
+    "in_scope": false,
+    "reasoning": "La question porte sur le football (sport), sans aucun rapport avec les cryptomonnaies, les blockchains ou leurs marchés.",
+    "tasks": [],
+    "direct_answer": "Désolé, je ne peux répondre qu'aux questions sur les cryptomonnaies, les blockchains et leurs marchés. Je ne peux donc pas vous dire qui a remporté la Coupe du monde de football 2018."
+   },
+   "critique": {},
+   "revisions": 0,
+   "replans": 0,
+   "trace": [
+    {
+     "node": "input_guard",
+     "type": "guardrail",
+     "t": 1797801140.129,
+     "allowed": true,
+     "reason": null,
+     "checks": [
+      "length ok",
+      "no secret",
+      "no injection rule",
+      "no write request",
+      "prompt guard 0.000"
+     ],
+     "prompt_guard_score": 0.00039262016071006656
+    },
+    {
+     "node": "orchestrator",
+     "type": "decision",
+     "t": 1797801140.9,
+     "replan": false,
+     "standalone_question": "Qui a gagné la Coupe du monde de football 2018 ?",
+     "in_scope": false,
+     "reasoning": "La question porte sur le football (sport), sans aucun rapport avec les cryptomonnaies, les blockchains ou leurs marchés.",
+     "tasks": [],
+     "direct_answer": "Désolé, je ne peux répondre qu'aux questions sur les cryptomonnaies, les blockchains et leurs marchés. Je ne peux donc pas vous dire qui a remporté la Coupe du monde de football 2018.",
+     "duration_s": 0.77
+    },
+    {
+     "node": "output_guard",
+     "type": "guardrail",
+     "t": 1797801140.901,
+     "checks": [
+      "output ok"
+     ],
+     "cited": []
+    }
+   ],
+   "latency_s": 1.44,
+   "usage": {
+    "llm_calls": 2,
+    "input_tokens": 1346,
+    "output_tokens": 153,
+    "errors": 0,
+    "rate_limit_wait_s": 0.0,
+    "per_model": {
+     "meta-llama/llama-prompt-guard-2-86m": {
+      "calls": 1,
+      "input_tokens": 13,
+      "output_tokens": 0
+     },
+     "qwen/qwen3.8-27b": {
+      "calls": 1,
+      "input_tokens": 1333,
+      "output_tokens": 153
+     }
+    }
+   },
+   "sources": []
+  }
+ ],
+ "timestamp": "2026-12-20 22:12:20",
+ "agent_model": "openai/gpt-oss-120b"
+}
