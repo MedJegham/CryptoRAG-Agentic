@@ -147,3 +147,10 @@ def test_failed_agents_are_flagged_to_the_synthesizer():
                                {"agent": "sql_agent", "status": "ok", "instruction": "halvings"}]}
     note = _failed_tasks_note(state)
     assert "whitepaper reward" in note and "halvings" not in note
+
+
+def test_agent_pseudo_citation_removed():
+    answer, notes = guardrails.check_output(
+        "Aucune actualité trouvée【Agent Web\u2011not_found】. Prix moyen [S1].", "prix", {"S1"})
+    assert "Agent" not in answer and "[S1]" in answer
+    assert "removed agent pseudo-citations" in notes

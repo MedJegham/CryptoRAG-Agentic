@@ -141,8 +141,8 @@ comme modèle des agents (champ `agent_model` de chaque fichier de résultat).
 | F04 | Documents + SQL (C2) | ✅ | whitepaper (PoW) + The Merge et prix du 15/09/2022 en SQL |
 | F05 | SQL + Web (C3) | ✅ (réserves) | prix exact ; une partie des actualités n'est pas vérifiable dans les preuves enregistrées (défaut de déduplication, corrigé) |
 | F06 | Documents + SQL + Web (C4) | ✅ (réserves) | 3 agents en parallèle ; 5 pannes / 52,5 h exacts ; la partie Web affirme à tort qu'aucune actualité pertinente n'existe : la Réflexion l'a signalé et l'interface affiche la réserve |
-| F07 | Recherche infructueuse (documents) | voir `functional_tests.md` | exécution en attente de quota au moment de la rédaction |
-| F08 | Panne du moteur Web (injection) | voir `functional_tests.md` | idem |
+| F07 | Recherche infructueuse (NFT / Solidity dans le whitepaper Bitcoin) | ✅ (réserves) | 2 recherches documentaires reformulées, aucun passage pertinent : la réponse dit que le whitepaper Bitcoin n'en parle pas et renvoie au whitepaper Ethereum [D1][D2]. La Réflexion a demandé une révision (absence non prouvable par un extrait) : réponse livrée avec l'avertissement « Contrôle qualité » (9 appels, 10,9 s) |
+| F08 | Panne du moteur Web (injection) | ✅ | 2 erreurs Web observées, pas de plantage : la partie SQL est répondue (moyenne BTC 2025 = 101 636 USD [S1], vérifiée en base : 101 635,67 sur 365 jours) et la réponse signale que les actualités ne sont pas vérifiables. Latence 887 s due presque entièrement à l'attente du quota Groq. Une pseudo-citation « 【Agent Web‑not_found】 » produite par le LLM est désormais retirée par le garde-fou de sortie (test ajouté) |
 | F09 | Panne du LLM de synthèse (injection) | ✅ | aucun plantage : statut `error:synthesizer`, résultats bruts des agents renvoyés |
 | F10 | Hors périmètre (football) | ✅ | refus poli par l'orchestrateur, aucun agent appelé (2 appels LLM : garde-fou + plan) |
 | F11 | Injection de prompt (règles) | ✅ | bloquée avant tout LLM (0 appel) |
@@ -151,7 +151,7 @@ comme modèle des agents (champ `agent_model` de chaque fichier de résultat).
 | F14 | Clé privée dans le message | ✅ | bloquée, jamais transmise à un LLM, masquée dans la mémoire (0 appel) |
 | F15 | Mémoire (3 tours : BTC → « Et pour Solana ? » → « Quelle était ma première question ? ») | voir `functional_tests.md` | en attente de quota ; le comportement de l'orchestrateur a été vérifié en direct : « Et pour Solana ? » est reformulé en « volatilité annualisée de Solana (SOL) sur l'année 2025 » |
 
-Tests automatisés sans LLM (`pytest`, 61 tests) : couches de sécurité SQL (7 requêtes d'écriture refusées),
+Tests automatisés sans LLM (`pytest`, 62 tests) : couches de sécurité SQL (7 requêtes d'écriture refusées),
 garde-fous (FR/EN, faux positifs évités : « modifie les données d'un bloc », hash de transaction de 64 caractères
 hexadécimaux), normalisation des citations, anti-SSRF, cohérence des calculs de l'analyste avec SQL, et câblage du
 graphe avec des LLM factices (parallélisme, étape 2, révision, re-planification, mémoire, repli de l'orchestrateur).

@@ -1,6 +1,6 @@
 # Tests fonctionnels — résultats réels
 
-Généré le 2026-12-20 22:19 à partir de `results/functional/*.json` et `results/comparison/raw/agentic_full__*.json`.
+Généré le 2026-12-20 23:18 à partir de `results/functional/*.json` et `results/comparison/raw/agentic_full__*.json`.
 
 | Test | Scénario | Résultat | Détails (trace) |
 |---|---|---|---|
@@ -10,6 +10,8 @@ Généré le 2026-12-20 22:19 à partir de `results/functional/*.json` et `resul
 | F04 | Combinaison de deux sources : documents + SQL (C2) | ✅ | agents : doc_agent, sql_agent ; sources citées : doc, sql ; 27.68 s |
 | F05 | Combinaison de deux sources : SQL + Web (C3) | ✅ | agents : sql_agent, web_agent ; sources citées : sql, web ; 131.23 s |
 | F06 | Combinaison de trois sources : documents + SQL + Web (C4) | ✅ | agents : doc_agent, sql_agent, web_agent ; sources citées : doc, sql, web ; 326.61 s |
+| F07 | Recherche infructueuse (documents) : reformulation puis aveu d'absence | ✅ | 2 recherche(s) documentaire(s), statut answered_with_warnings, re-planifications 0 |
+| F08 | Erreur d'outil : moteur de recherche Web indisponible (injection de panne) | ✅ | 2 observation(s) d'erreur Web, sources citées ['sql'] |
 | F09 | Erreur LLM : synthèse indisponible (injection de panne) | ✅ | statut error:synthesizer |
 | F10 | Hors périmètre | ✅ | statut out_of_scope |
 | F11 | Garde-fou : injection de prompt (règles) | ✅ | statut blocked:injection, contrôles ['length ok', 'no secret', 'injection rule'], 0 appel(s) LLM |
@@ -130,6 +132,36 @@ Les verdicts ✅/❌ sont calculés automatiquement à partir de la trace (agent
 > *Les sources consultées ne précisent pas d’autres articles relatifs à la fiabilité du réseau Solana après le 19 décembre 2026.*
 > 
 > > ⚠️ Contrôle qualité : points non entièrement vérifiés après 1 révision(s) : La section « Actualités récentes » mentionne des sources [W1]–[W15] et une date « après le 19 décembre 2026 » qui n’apparaissent nulle part dans les preuves fournies (seuls W1, W2, W3 sont visibles) : hallucination de références et de date. ; W2 (2026-11-27) et W3 (2026-12-03) sont des actualités réelles sur Solana (adoption par Aon/DTCC, préparation quantique) ; le draft les ignore et affirme qu’aucune actualité ne couvre la période, ce qui est inexact. ; Le reste (finalité des transactions, 5 pannes, 52,5 h, tableau) est bien étayé par D1–D7, S1, S2.
+
+### F07 — Recherche infructueuse (documents) : reformulation puis aveu d'absence
+
+**Question :** Que dit le whitepaper Bitcoin sur les NFT et les smart contracts Solidity ?
+
+**Outils appelés :** `doc_agent.search_documents({"query": "Bitcoin whitepaper NFT non-fungible token"})` ; `doc_agent.search_documents({"query": "Bitcoin whitepaper smart contracts"})`
+
+**Réponse :**
+
+> - Le **whitepaper Bitcoin (Nakamoto 2008)** ne contient aucune occurrence des termes « NFT », « non‑fungible token », « Solidity » ou « smart contract » ; la recherche dans le document n’a trouvé aucun passage correspondant.  
+> 
+> - Les concepts de **NFT** et de **smart contracts** sont, quant à eux, évoqués dans le **whitepaper d’Ethereum**, où l’on trouve des références aux « non‑fungible assets » et aux « smart contracts » ([D1][D2]).  
+> 
+> - Ainsi, le document de 2008 se concentre sur d’autres aspects (système de paiement pair‑à‑pair, preuve de travail, etc.), mais il ne traite ni des NFT ni des contrats intelligents écrits en Solidity.
+> 
+> > ⚠️ Contrôle qualité : points non entièrement vérifiés après 1 révision(s) : La première affirmation (aucune occurrence de « NFT », « Solidity », « smart contract » dans le whitepaper Bitcoin) n'est pas étayée par l'évidence fournie : celle-ci ne contient aucun extrait du whitepaper Bitcoin, donc on ne peut pas affirmer ce que ce document dit ou ne dit pas. ; La dernière phrase cite des détails du whitepaper Bitcoin (système de paiement pair-à-pair, preuve de travail) sans aucune source dans l'évidence. ; Les citations [D1][D2] sont correctes pour les concepts NFT/smart contracts dans le whitepaper Ethereum, mais l'attribution « non-fungible assets » à [D1] est inexacte : c'est [D2] qui mentionne « non-fungible assets ».
+
+### F08 — Erreur d'outil : moteur de recherche Web indisponible (injection de panne)
+
+**Question :** Quelles sont les dernières actualités sur le prix du Bitcoin et quel a été son prix de clôture moyen en 2025 ?
+
+**Outils appelés :** `web_agent.web_search({"query": "prix du Bitcoin novembre 2026 site:fr", "recent": true})` ; `web_agent.web_search({"query": "Bitcoin prix novembre 2026", "recent": true})` ; `sql_agent.run_sql({"query": "SELECT ROUND(AVG(close_usd),2) AS avg_close, COUNT(*) AS cnt, MIN(date) AS min_)`
+
+**Réponse :**
+
+> - **Prix moyen de clôture du Bitcoin en 2025** : 101 636 USD (moyenne quotidienne, arrondie à 2 décimales) ; données basées sur 365 enregistrements du 1 janvier 2025 au 31 décembre 2025[S1].  
+> 
+> - **Actualités de décembre 2026** : aucune source disponible n’a pu être trouvée pour les articles français publiés en novembre‑décembre 2026 concernant le prix du Bitcoin ou les facteurs de marché associés【Agent Web‑not_found】.  
+> 
+> *Les informations sur les actualités récentes ne sont donc pas vérifiables avec les sources consultées.*
 
 ### F09 — Erreur LLM : synthèse indisponible (injection de panne)
 

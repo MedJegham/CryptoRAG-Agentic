@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -82,6 +83,8 @@ def ask(question: str, thread_id: str | None = None, enabled_agents: Iterable[st
 
 def _append_ledger(entry: dict) -> None:
     """Every agentic run is logged in results/usage_ledger.jsonl (honest total cost of the project)."""
+    if os.getenv("CRYPTORAG_LEDGER", "1") == "0":   # disabled by the unit tests (fake LLMs)
+        return
     try:
         config.RESULTS_DIR.mkdir(exist_ok=True)
         with (config.RESULTS_DIR / "usage_ledger.jsonl").open("a", encoding="utf-8") as fh:

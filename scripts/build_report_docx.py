@@ -62,6 +62,14 @@ def add_table(doc, rows: list[list[str]]) -> None:
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     size = 7.5 if len(header) > 6 else 8.5
+    # Column widths proportional to content length (square root, so long text columns get more room)
+    lengths = [max(len(r[j]) if j < len(r) else 0 for r in [header] + body) for j in range(len(header))]
+    weights = [max(3.0, n) ** 0.5 for n in lengths]
+    table.autofit = False
+    for j, wgt in enumerate(weights):
+        width = Cm(16.5 * wgt / sum(weights))
+        for row in table.rows:
+            row.cells[j].width = width
     for i, row in enumerate([header] + body):
         for j, value in enumerate(row[:len(header)]):
             cell = table.rows[i].cells[j]

@@ -173,10 +173,17 @@ def invalid_citations(answer: str, evidence_ids: set[str]) -> list[str]:
     return [c for c in extract_citations(answer) if c not in evidence_ids]
 
 
+# Pseudo-citations naming an agent instead of evidence, e.g. "【Agent Web-not_found】", "[Agent SQL]"
+_AGENT_CIT = re.compile(r"\s*[\[【]\s*Agent[^\]】\n]{0,40}[\]】]", re.IGNORECASE)
+
+
 def check_output(answer: str, question: str, evidence_ids: set[str]) -> tuple[str, list[str]]:
     """Return the cleaned answer and the list of applied output checks."""
     notes = []
     answer = normalize_citations(answer)
+    if _AGENT_CIT.search(answer):
+        answer = _AGENT_CIT.sub("", answer)
+        notes.append("removed agent pseudo-citations")
     if SECRET_RE.search(answer):
         answer = SECRET_RE.sub("[secret masqué]", answer)
         notes.append("secret redacted")
