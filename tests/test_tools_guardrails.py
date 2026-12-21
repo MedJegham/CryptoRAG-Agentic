@@ -154,3 +154,16 @@ def test_agent_pseudo_citation_removed():
         "Aucune actualité trouvée【Agent Web\u2011not_found】. Prix moyen [S1].", "prix", {"S1"})
     assert "Agent" not in answer and "[S1]" in answer
     assert "removed agent pseudo-citations" in notes
+
+
+def test_critic_sees_cited_evidence_first():
+    """Regression (C1 after fix): 13 document passages filled the critic's budget and cut the cited SQL items."""
+    from agentic.graph import critic_evidence, evidence_text
+    evidence = [{"id": f"D{i}", "type": "doc", "title": "WP", "location": "p. 1", "content": "x" * 900}
+                for i in range(1, 14)]
+    evidence += [{"id": "S3", "type": "sql", "query": "SELECT ...", "content": "2012-11-28 | 210000"}]
+    draft = "Le whitepaper [D9] ; premier halving le 2012-11-28 [S3]."
+    assert "[S3]" not in evidence_text(evidence, 7000)            # old order: cited SQL item truncated
+    ordered = critic_evidence(evidence, draft)
+    assert [e["id"] for e in ordered[:2]] == ["D9", "S3"]
+    assert "[S3]" in evidence_text(ordered, 7000)

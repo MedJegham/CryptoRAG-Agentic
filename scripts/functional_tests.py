@@ -163,8 +163,10 @@ def build_report() -> None:
         sc = json.loads(sc_path.read_text(encoding="utf-8"))
         ok, info = evaluate_scenario(sc)
         lines.append(f"| {sc['id']} | {sc['title']} | {'✅' if ok else '❌'} | {info} |")
-        for t in sc["results"]:
-            details.append((f"{sc['id']} — {sc['title']}", t["question"], t["answer"], _tools_called(t["trace"])))
+        n = len(sc["results"])
+        for k, t in enumerate(sc["results"], 1):
+            turn = f" — tour {k}/{n}" if n > 1 else ""
+            details.append((f"{sc['id']} — {sc['title']}{turn}", t["question"], t["answer"], _tools_called(t["trace"])))
     lines += ["", "Les verdicts ✅/❌ sont calculés automatiquement à partir de la trace (agents, sources, statut) ; "
               "le contenu des réponses ci-dessous a été relu manuellement.", "", "## Détail des réponses", ""]
     for title, question, answer, tools in details:

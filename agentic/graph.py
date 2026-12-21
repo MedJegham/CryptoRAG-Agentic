@@ -277,6 +277,13 @@ def evidence_text(evidence: list[dict], max_chars: int = 11000) -> str:
     return "\n\n".join(blocks) if blocks else "(no evidence collected)"
 
 
+def critic_evidence(evidence: list[dict], draft: str) -> list[dict]:
+    """Evidence order for the critic: the items cited in the draft first (they are what must be checked),
+    so the character budget never truncates a cited item in favour of an uncited one."""
+    cited = set(guardrails.extract_citations(draft))
+    return [e for e in evidence if e["id"] in cited] + [e for e in evidence if e["id"] not in cited]
+
+
 def collect(state: GraphState) -> dict:
     results = state.get("agent_results", [])
     evidence = build_evidence(results)
@@ -341,7 +348,8 @@ def reflection(state: GraphState) -> dict:
             crit: Critique = llm.invoke([
                 SystemMessage(prompts.CRITIC_SYSTEM),
                 HumanMessage(prompts.CRITIC_USER.format(question=state.get("standalone_question"),
-                                                        evidence=evidence_text(evidence, 7000), draft=draft)),
+                                                        evidence=evidence_text(critic_evidence(evidence, draft), 7000),
+                                                        draft=draft)),
             ])
             critique = {**crit.model_dump(), "checker": config.CRITIC_MODEL}
         except Exception as exc:

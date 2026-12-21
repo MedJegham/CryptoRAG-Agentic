@@ -100,6 +100,67 @@ Toutes les hallucinations signalées par le juge ont été contrôlées dans le 
 - **C3 — Agentic (4 agents)** : rejeté : rebond du BTC et de l'ETH selon CoinGabbar : extrait W8 « Bitcoin and Ethereum rebound while ETF flows split » ; rejeté : avis du staff de la SEC sur les pools de prêt on-chain : extrait W9 « SEC Corporation Finance Staff Issues Statement on Onchain Crypto Lending Pools » ; Les autres détails (sorties d'ETF 1,15 Md USD, IRS Notice 2027-4, accord DOJ/Block, Binance/KuCoin) ne figurent pas dans les preuves enregistrées : invérifiables (défaut de déduplication des preuves Web, corrigé ensuite). Fidélité 0 conservée.
 - **C1 — Agentic (4 agents)** : ajouté : « le texte [du whitepaper] indique que cette récompense est réduite de moitié tous les 210 000 blocs » : le whitepaper Bitcoin ne mentionne pas le halving ; l'agent Documents avait échoué (limite d'itérations) et la synthèse a comblé le vide de mémoire. Hallucination manquée par le juge et par la Réflexion.
 
+## 7. Ré-exécution après correction des défauts
+
+Les défauts révélés par l'évaluation (preuves perdues quand un agent atteint sa limite d'itérations, déduplication des preuves Web qui gardait l'extrait au lieu de la page lue, synthèse qui comblait une tâche échouée de mémoire) ont été corrigés ; les questions touchées ont été ré-exécutées. Ces résultats ne remplacent pas ceux des sections 1–5.
+
+| Question | Avant : statut / agents en échec / preuves | Après : statut / agents en échec / preuves | Valeurs exactes avant → après | Latence avant → après | Appels avant → après |
+|---|---|---|---|---|---|
+| C1 | answered / doc_agent / 2 | answered / aucun / 9 | 4/4 → 4/4 | 50.64 → 8.04 s | 12 → 11 |
+| C3 | answered_with_warnings / aucun / 16 | answered_with_warnings / aucun / 16 | 1/1 → 1/1 | 131.23 → 56.84 s | 11 → 13 |
+| W1 | answered_with_warnings / web_agent, web_agent / 0 | answered_with_warnings / aucun / 11 | 0/0 → 0/0 | 88.13 → 33.11 s | 15 → 10 |
+
+**Vérification manuelle des ré-exécutions :**
+
+- **C1** : Correcte et complète (incitation par la première transaction [D3], transition vers les frais [D4], 4 halvings aux bonnes dates [S1][S2]) ; aucune affirmation hors preuves ; critique : accept. Première ré-exécution archivée (after_fix_v1/) : réponse également correcte (dates, blocs et montants présents dans [S3]) mais fausse alerte de la Réflexion, le critique ne voyant que 7 000 caractères de preuves où les 13 passages documentaires masquaient [S2][S3] → corrigé (preuves citées placées en premier pour le critique, test de non-régression).
+- **C3** : Prix exact (47 076,70 USD [S1]). Actualités : baisse de plus de 20 % en décembre [W13] et ETF XRP à effet de levier au 23/12 [W3] exacts ; en revanche la date « 20 déc. » du passage sous 50 000 $ n'est dans aucune preuve ([W1] 4 déc., [W4] 10 déc.), « Bitcoin et Ethereum » n'est pas dans l'extrait [W6], et « aucun hack en 72 h » n'est pas démontré. La Réflexion a relevé ces points (avertissement affiché). Fidélité 1/2, comme avant correction.
+- **W1** : Défaut corrigé (l'agent Web ne perd plus ses preuves : 0 → 11), mais la réponse reste faible : la recherche a surtout ramené des articles sur d'autres ETF (Chainlink, XRP, Ethereum) et la réponse affirme qu'aucune source ne parle d'un ETF Solana alors que [W5] mentionne des ETF Solana ; chaque ligne cite W1–W11 en bloc. La Réflexion l'a signalé (avertissement affiché). Fidélité 1/2.
+
+**C1 après correction** (modèle des agents : openai/gpt-oss-20b) :
+
+> Le whitepaper de Bitcoin décrit la récompense des mineurs comme suit : le premier transaction d’un bloc crée de nouveaux bitcoins qui constituent une incitation pour les nœuds à soutenir le réseau et à distribuer les pièces initialement ([D3]). Cette récompense peut être complétée par les frais de transaction, et une fois qu’un nombre prédéterminé de pièces aura été émis, l’incitation pourra passer entièrement aux frais, rendant le système sans inflation ([D4]).
+> 
+> Selon la base de données :
+> 
+> * **Nombre total de halvings enregistrés** : **4** ([S1]).
+> * **Dates des halvings** (ordre chronologique) :
+>   1. 28 novembre 2012  
+>   2. 9 juillet 2016  
+>   3. 11 mai 2020  
+>   4. 20 avril 2024 ([S2]).
+> 
+> Les sources consultées ne précisent pas le texte exact du whitepaper concernant la réduction de moitié de la récompense, mais elles confirment le mécanisme d’incitation et les dates des halvings.
+
+**C3 après correction** (modèle des agents : openai/gpt-oss-20b) :
+
+> - **Prix de clôture du Bitcoin le 19 décembre 2026** : **47 076,70 $** (ouverture 45 741,60 $, haut 47 478,00 $, bas 45 712,20 $, volume ≈ 807 618 000 $) [S1]  
+> 
+> - **Actualités récentes (du 19 déc. 2026 au 21 déc. 2026)** :  
+> 
+>   1. **Bitcoin sous les 50 000 $** – Le 20 déc. 2026, le cours du BTC est retombé sous la barre des 50 000 $, avec une chute d’environ 20 % en décembre, l’un des décembers les plus difficiles depuis 2013 (seul un décembre a été pire) [W14][W13].  
+>   2. **ETF XRP à effet de levier** – Des ETF « 2× Long » et « 2× Short » sur le XRP de Leveraged Shares sont prévus pour entrer en vigueur le 23 décembre 2026, suscitant une attention réglementaire [W3].  
+>   3. **Vente institutionnelle** – BlackRock a désinvesti plus de 13 milliards $ en Bitcoin et Ethereum au cours du mois de décembre, invoquant la volatilité du marché [W6].  
+> 
+> - **Sentiment du marché** : Le sentiment général est **baissier**, dominé par les baisses de prix du BTC, la prudence autour des nouveaux ETF à effet de levier et les désinvestissements institutionnels. Aucun hack majeur ou fork n’a été signalé dans les dernières 72 heures. [W14][W3][W6]
+> 
+> > ⚠️ Contrôle qualité : points non entièrement vérifiés après 1 révision(s) : Point 1: [W14] ne dit pas que le BTC est retombé sous 50 000 $ le 20 déc. 2026 ; il parle de la tendance des dernières semaines de l'année. La chute sous 50 000 $ est rapportée par [W1] (4 déc.) et [W4] (10 déc.), pas après le 19 déc. La citation [W14] est donc inappropriée pour ce fait. ; Point 3: [W6] ne précise pas que les 13 milliards $ concernent le Bitcoin ET l'Ethereum, ni que la raison invoquée est la volatilité ; il mentionne seulement 'deux cryptomonnaies' et la peur d'un nouveau sell-off. Le détail BTC+ETH et la cause sont non soutenus. ; Le volume '≈ 807 618 000 $' est une conversion exacte de 8.07618e+08, correct, mais le terme '≈' est inutile ; mineur.
+
+**W1 après correction** (modèle des agents : openai/gpt-oss-20b) :
+
+> **Actualités des ETF Solana (SOL) aux États-Unis – décembre 2026**
+> 
+> | Thème | Information disponible (novembre‑décembre 2026) | Source |
+> |-------|-----------------------------------------------|--------|
+> | Décisions de la SEC sur un ETF Solana spot | Les sources consultées ne mentionnent aucune décision (approbation, rejet ou report) de la SEC concernant un ETF Solana pendant cette période. | [W1][W2][W3][W4][W5][W6][W7][W8][W9][W10][W11] |
+> | Volumes de dépôts / retraits d’un ETF Solana | Aucun article trouvé ne fournit de données sur les flux de capitaux d’un éventuel ETF Solana. | [W1][W2][W3][W4][W5][W6][W7][W8][W9][W10][W11] |
+> | Annonces des émetteurs (Fidelity, Grayscale, VanEck, etc.) | Les sources ne rapportent aucune déclaration, dépôt S‑1 ou mise à jour de ces gestionnaires concernant un ETF Solana. | [W1][W2][W3][W4][W5][W6][W7][W8][W9][W10][W11] |
+> | Actualités majeures liées à un ETF Solana | Les seules actualités ETF relevées portent sur d’autres actifs (Chainlink, XRP, Ethereum) ; aucun titre ne fait état d’un ETF Solana. | [W1][W2][W3][W4][W5][W6][W7][W8][W9][W10][W11] |
+> 
+> **Conclusion**  
+> Les sources consultées (W1‑W11) ne contiennent aucune information sur un ETF Solana (SOL) aux États-Unis pour la période novembre‑décembre 2026, que ce soit au niveau des décisions de la SEC, des flux de capitaux, des annonces d’émetteurs ou d’autres actualités majeures. Les sources ne précisent donc pas de nouveaux développements concernant un tel produit à ce jour.
+> 
+> > ⚠️ Contrôle qualité : points non entièrement vérifiés après 1 révision(s) : Le draft affirme que « les sources ne mentionnent aucune décision de la SEC concernant un ETF Solana » et « aucun titre ne fait état d'un ETF Solana », mais [W5] mentionne explicitement les « Solana ... ETFs » dans sa liste des meilleurs ETF crypto de 2026. Ces affirmations absolues sont donc non fondées par l'évidence. ; Le draft cite [W1]–[W11] comme sources pour chaque ligne du tableau, ce qui est excessif et trompeur : la plupart de ces sources (W1, W2, W3, W4, W6, W7, W9, W10, W11) concernent d'autres actifs (Chainlink, XRP, Ethereum, Bitcoin) et n'ont aucun lien avec Solana. Seules [W5] et [W8] mentionnent Solana. ; La conclusion « les sources ne contiennent aucune information sur un ETF Solana » est contredite par [W5] qui inclut les ETF Solana dans sa comparaison, et par [W8] qui mentionne Solana dans un contexte d'investissement (bien que non spécifiquement ETF).
+
 ## 8. Figures
 
 ![quality_by_category.png](figures/quality_by_category.png)

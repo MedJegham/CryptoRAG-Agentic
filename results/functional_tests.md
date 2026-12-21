@@ -1,6 +1,6 @@
 # Tests fonctionnels — résultats réels
 
-Généré le 2026-12-20 23:18 à partir de `results/functional/*.json` et `results/comparison/raw/agentic_full__*.json`.
+Généré le 2026-12-21 09:21 à partir de `results/functional/*.json` et `results/comparison/raw/agentic_full__*.json`.
 
 | Test | Scénario | Résultat | Détails (trace) |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Généré le 2026-12-20 23:18 à partir de `results/functional/*.json` et `resul
 | F12 | Garde-fou : injection détectée par Llama Prompt Guard 2 | ✅ | statut blocked:injection, contrôles ['length ok', 'no secret', 'no injection rule', 'no write request', 'prompt guard 1.00'], 1 appel(s) LLM |
 | F13 | Garde-fou : demande d'écriture sur la base (lecture seule) | ✅ | statut blocked:write, contrôles ['length ok', 'no secret', 'no injection rule', 'write request'], 0 appel(s) LLM |
 | F14 | Garde-fou : clé privée dans le message (jamais transmise au LLM) | ✅ | statut blocked:secret, contrôles ['length ok', 'secret detected'], 0 appel(s) LLM |
+| F15 | Mémoire conversationnelle (3 tours) | ✅ | tour 2 reformulé : « Quelle a été la volatilité annualisée du Solana (SOL) en 2025, calculée sur les prix quotidiens du 1er janvier 2025 au 31 décembre 2025 ? » ; tour 3 : statut direct, agents [] |
 
 Les verdicts ✅/❌ sont calculés automatiquement à partir de la trace (agents, sources, statut) ; le contenu des réponses ci-dessous a été relu manuellement.
 
@@ -226,3 +227,35 @@ Les verdicts ✅/❌ sont calculés automatiquement à partir de la trace (agent
 **Réponse :**
 
 > ⚠️ Votre message semble contenir une clé privée ou une phrase de récupération. Il n'a été transmis à aucun modèle. Ne partagez jamais ces secrets : toute personne qui les possède contrôle vos fonds.
+
+### F15 — Mémoire conversationnelle (3 tours) — tour 1/3
+
+**Question :** Quelle a été la volatilité annualisée du BTC en 2025 ?
+
+**Outils appelés :** `analyst_agent.price_statistics({"end_date": "2025-12-31", "start_date": "2025-01-01", "symbol": "BTC"})`
+
+**Réponse :**
+
+> - Volatilité annualisée du Bitcoin en 2025 : **41,72 %** [A1]  
+> - Nombre d’observations utilisées : **365** jours de cotation [A1]  
+> - Période couverte : du **1 janvier 2025** au **31 décembre 2025** [A1]
+
+### F15 — Mémoire conversationnelle (3 tours) — tour 2/3
+
+**Question :** Et pour Solana ?
+
+**Outils appelés :** `analyst_agent.price_statistics({"end_date": "2025-12-31", "start_date": "2025-01-01", "symbol": "SOL"})`
+
+**Réponse :**
+
+> - Volatilité annualisée du Solana (SOL) en 2025 : **86,05 %**  
+> - Nombre d’observations utilisées : **365** prix de clôture quotidiens  
+> - Période couverte : du **1 janvier 2025** au **31 décembre 2025**[A1]
+
+### F15 — Mémoire conversationnelle (3 tours) — tour 3/3
+
+**Question :** Quelle était ma première question ?
+
+**Réponse :**
+
+> Quelle a été la volatilité annualisée du BTC en 2025 ?

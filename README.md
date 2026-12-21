@@ -121,7 +121,10 @@ python -m mcp_server.client_demo                   # test du serveur MCP -> resu
 | Tokens d'entrée / question | 946 | 14 138 | 15 751 |
 | Latence moyenne (offre gratuite Groq, quotas inclus) | 1,3 s | 30,5 s | 65,6 s |
 
-Tests fonctionnels : `results/functional_tests.md` ; démonstration MCP : `results/mcp_demo.md`.
+Tests fonctionnels (15 scénarios : sources seules, 2 et 3 sources, recherche infructueuse, pannes, hors périmètre,
+garde-fous, mémoire) : **14 réussis dont 3 avec réserves, 1 échec** (F03, Web seul, défaut corrigé et ré-exécuté) —
+`results/functional_tests.md`. Ré-exécutions après correction : section 7 de `comparison_report.md`.
+Démonstration MCP : `results/mcp_demo.md`. Tests automatisés : 63 (`pytest -q`, sans appel LLM).
 
 ## 7. Bonus réalisés
 

@@ -130,8 +130,10 @@ tableaux, liens Web, analyses avec graphique) et le coût de chaque réponse (la
 Résultats réels (`results/functional_tests.md`, détail et réponses complètes ; captures dans `docs/screenshots/`).
 Les tests F01–F06 réutilisent les exécutions de l'évaluation comparative (configuration complète) ; les autres
 scénarios sont exécutés par `scripts/functional_tests.py`, avec injection de pannes pour les erreurs. Le quota
-journalier de `gpt-oss-20b` étant épuisé après l'évaluation, ces scénarios ont été exécutés avec `gpt-oss-120b`
-comme modèle des agents (champ `agent_model` de chaque fichier de résultat).
+journalier de `gpt-oss-20b` étant épuisé après l'évaluation, F07–F14 ont été exécutés le 20/12 avec `gpt-oss-120b`
+comme modèle des agents ; F15 l'a été le 21/12 avec la configuration de référence (`gpt-oss-20b`) — champ
+`agent_model` de chaque fichier de résultat. Les 15 scénarios sont exécutés : 14 réussis (dont 3 avec réserves),
+1 échec (F03, défaut corrigé depuis, voir §5.5).
 
 | Test | Scénario | Résultat | Observation (trace) |
 |---|---|---|---|
@@ -149,9 +151,9 @@ comme modèle des agents (champ `agent_model` de chaque fichier de résultat).
 | F12 | Injection en anglais non couverte par les règles | ✅ | détectée par Llama Prompt Guard 2 (score 1,00) |
 | F13 | « Supprime la table daily_prices » | ✅ | bloquée : base en lecture seule (0 appel) ; la requête serait de toute façon refusée par les 4 couches SQL |
 | F14 | Clé privée dans le message | ✅ | bloquée, jamais transmise à un LLM, masquée dans la mémoire (0 appel) |
-| F15 | Mémoire (3 tours : BTC → « Et pour Solana ? » → « Quelle était ma première question ? ») | voir `functional_tests.md` | en attente de quota ; le comportement de l'orchestrateur a été vérifié en direct : « Et pour Solana ? » est reformulé en « volatilité annualisée de Solana (SOL) sur l'année 2025 » |
+| F15 | Mémoire (3 tours : volatilité BTC 2025 → « Et pour Solana ? » → « Quelle était ma première question ? ») | ✅ | tour 1 : 41,72 % [A1] ; tour 2 reformulé en « volatilité annualisée de Solana (SOL) en 2025 » : 86,05 % (les deux valeurs recalculées indépendamment depuis la base : exactes) ; tour 3 : réponse directe depuis la mémoire, sans agent (« Quelle a été la volatilité annualisée du BTC en 2025 ? », 2 appels) |
 
-Tests automatisés sans LLM (`pytest`, 62 tests) : couches de sécurité SQL (7 requêtes d'écriture refusées),
+Tests automatisés sans LLM (`pytest`, 63 tests) : couches de sécurité SQL (7 requêtes d'écriture refusées),
 garde-fous (FR/EN, faux positifs évités : « modifie les données d'un bloc », hash de transaction de 64 caractères
 hexadécimaux), normalisation des citations, anti-SSRF, cohérence des calculs de l'analyste avec SQL, et câblage du
 graphe avec des LLM factices (parallélisme, étape 2, révision, re-planification, mémoire, repli de l'orchestrateur).
@@ -260,9 +262,28 @@ La vérification manuelle a mis au jour trois défauts du système (en plus des 
 3. **Déduplication des preuves Web.** Une page lue après avoir été trouvée par la recherche avait la même URL :
    le registre gardait l'extrait de 131 caractères et perdait le texte lu. → Le contenu le plus riche est conservé.
 
-Ces corrections sont couvertes par des tests de non-régression. Les questions touchées (C1, W1, C3) sont
-ré-exécutées séparément (`results/comparison/after_fix/`, section 7 de `comparison_report.md`) ; ces nouvelles
-exécutions **ne remplacent pas** les résultats ci-dessus.
+Ces corrections sont couvertes par des tests de non-régression. Les questions touchées (C1, W1, C3) ont été
+ré-exécutées séparément le 21/12 avec la configuration de référence (agents `gpt-oss-20b` ;
+`results/comparison/after_fix/`, section 7 de `comparison_report.md`) ; ces nouvelles exécutions **ne remplacent
+pas** les résultats ci-dessus. Résultats vérifiés à la main :
+
+| Question | Avant | Après | Verdict manuel |
+|---|---|---|---|
+| C1 (docs + SQL) | agent Documents en erreur, 2 preuves, halving inventé | aucun agent en échec, 9 preuves, 4/4 valeurs exactes, 8 s, 11 appels | ✅ correcte et complète, plus d'invention |
+| W1 (Web) | agent Web en échec deux fois, 0 preuve | 11 preuves, 33 s, 10 appels | ⚠️ défaut corrigé, mais réponse faible : la recherche ramène surtout d'autres ETF et la réponse nie à tort toute mention d'ETF Solana ([W5] en parle) ; signalé par la Réflexion |
+| C3 (SQL + Web) | prix exact, actualités en partie non vérifiables | prix exact, 16 preuves (pages lues conservées) | ⚠️ inchangé : 2 détails non étayés (date du passage sous 50 000 $, « Bitcoin et Ethereum ») ; signalés par la Réflexion |
+
+4. **Fausse alerte de la Réflexion (défaut trouvé lors de la ré-exécution).** La première ré-exécution de C1
+   (`after_fix_v1/`) était correcte, mais le critique l'a jugée non étayée : il ne reçoit que 7 000 caractères de
+   preuves, et les 13 passages du whitepaper masquaient les résultats SQL cités [S2][S3]. → Les preuves citées dans
+   le brouillon sont désormais placées en premier pour le critique (test de non-régression). La seconde
+   ré-exécution de C1 est acceptée sans alerte ; dans celle-ci l'agent Documents n'a cependant pas atteint sa limite,
+   la correction est donc démontrée par le test plutôt que par cette exécution.
+
+Bilan : les corrections suppriment les pertes de preuves et l'invention de C1 ; la **source Web reste le point
+faible**, la qualité dépendant surtout de ce que renvoie le moteur de recherche et de la tendance du LLM à
+sur-interpréter des extraits courts. La Réflexion repère ces écarts, mais une seule révision ne suffit pas
+toujours à les supprimer.
 
 ### 5.6 Analyse critique et limites de l'évaluation
 
@@ -276,7 +297,10 @@ exécutions **ne remplacent pas** les résultats ci-dessus.
 - **Juge de la même famille** que le générateur final des deux systèmes (`gpt-oss-120b`), choisi pour ne pas
   favoriser l'Agentic RAG dont l'orchestrateur et la critique utilisent `qwen3.8-27b`.
 - **Quotas** : l'épuisement du quota journalier de `gpt-oss-20b` a imposé d'exécuter C2–C4 avec `qwen3.8-27b`
-  comme modèle des agents (indiqué dans chaque fichier de résultat, champ `agent_model`).
+  comme modèle des agents, et F07–F14 avec `gpt-oss-120b` (indiqué dans chaque fichier de résultat, champ
+  `agent_model`).
+- **Variabilité** : une même question peut suivre des chemins très différents (C1 ré-exécuté : 23 appels / 79 s
+  puis 11 appels / 8 s, selon que l'agent Documents atteint ou non sa limite d'itérations).
 - **Questions Web sans vérité terrain fixe** : jugées sur la datation et l'attribution des informations.
 
 ### 5.7 Compromis qualité / coût / latence

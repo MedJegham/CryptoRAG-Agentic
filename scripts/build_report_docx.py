@@ -135,7 +135,14 @@ def build() -> Path:
                     r"\s*([-*]|\d+\.) ", lines[i + 1]):
                 i += 1
                 text += " " + lines[i].strip()
-            par = doc.add_paragraph(style="List Number" if numbered else "List Bullet")
+            if numbered:   # keep the number written in the Markdown (Word's auto-numbering continues across lists)
+                num = re.match(r"\s*(\d+)\.", line).group(1)
+                par = doc.add_paragraph()
+                par.paragraph_format.left_indent = Cm(0.9)
+                par.paragraph_format.first_line_indent = Cm(-0.6)
+                par.add_run(f"{num}.\t")
+            else:
+                par = doc.add_paragraph(style="List Bullet")
             add_inline(par, text)
         elif line.startswith(">"):
             par = doc.add_paragraph()

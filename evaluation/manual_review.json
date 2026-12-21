@@ -121,5 +121,10 @@
     "« le texte [du whitepaper] indique que cette récompense est réduite de moitié tous les 210 000 blocs » : le whitepaper Bitcoin ne mentionne pas le halving ; l'agent Documents avait échoué (limite d'itérations) et la synthèse a comblé le vide de mémoire. Hallucination manquée par le juge et par la Réflexion."
    ]
   }
+ },
+ "_after_fix": {
+  "C1": "Correcte et complète (incitation par la première transaction [D3], transition vers les frais [D4], 4 halvings aux bonnes dates [S1][S2]) ; aucune affirmation hors preuves ; critique : accept. Première ré-exécution archivée (after_fix_v1/) : réponse également correcte (dates, blocs et montants présents dans [S3]) mais fausse alerte de la Réflexion, le critique ne voyant que 7 000 caractères de preuves où les 13 passages documentaires masquaient [S2][S3] → corrigé (preuves citées placées en premier pour le critique, test de non-régression).",
+  "W1": "Défaut corrigé (l'agent Web ne perd plus ses preuves : 0 → 11), mais la réponse reste faible : la recherche a surtout ramené des articles sur d'autres ETF (Chainlink, XRP, Ethereum) et la réponse affirme qu'aucune source ne parle d'un ETF Solana alors que [W5] mentionne des ETF Solana ; chaque ligne cite W1–W11 en bloc. La Réflexion l'a signalé (avertissement affiché). Fidélité 1/2.",
+  "C3": "Prix exact (47 076,70 USD [S1]). Actualités : baisse de plus de 20 % en décembre [W13] et ETF XRP à effet de levier au 23/12 [W3] exacts ; en revanche la date « 20 déc. » du passage sous 50 000 $ n'est dans aucune preuve ([W1] 4 déc., [W4] 10 déc.), « Bitcoin et Ethereum » n'est pas dans l'extrait [W6], et « aucun hack en 72 h » n'est pas démontré. La Réflexion a relevé ces points (avertissement affiché). Fidélité 1/2, comme avant correction."
  }
 }

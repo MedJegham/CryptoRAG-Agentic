@@ -313,6 +313,10 @@ def build_report() -> None:
             lines.append(f"| {new['question_id']} | {desc(old)} | {desc(new)} | "
                          f"{on['hits']}/{on['total']} → {nn['hits']}/{nn['total']} | {old['latency_s']} → "
                          f"{new['latency_s']} s | {old['usage']['llm_calls']} → {new['usage']['llm_calls']} |")
+        verdicts = REVIEW.get("_after_fix", {})
+        if verdicts:
+            lines += ["", "**Vérification manuelle des ré-exécutions :**", ""] + \
+                     [f"- **{qid}** : {txt}" for qid, txt in sorted(verdicts.items())]
         for path in sorted(after.glob("agentic_full__*.json")):
             new = json.loads(path.read_text(encoding="utf-8"))
             lines += ["", f"**{new['question_id']} après correction** (modèle des agents : {new.get('agent_model')}) :", "",
